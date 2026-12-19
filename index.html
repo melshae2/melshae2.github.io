@@ -6,13 +6,17 @@
 <title>Mohammad Elshaer — AI Solutions Engineer</title>
 <meta name="description" content="Mohammad Elshaer’s engineering portfolio. Explore cloud architecture, AI security and mobile applications, from Aegis to Hifz.">
 <meta name="theme-color" content="#080c14">
+<link rel="preload" as="image" href="assets/dunes.webp" fetchpriority="high">
 <link rel="icon" href="assets/mark.svg">
-<link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/italic.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="certifications.css" media="screen">
 <script defer src="projects.js"></script><script defer src="site.js"></script>
 <script defer src="convergence.js"></script>
+<script defer src="certifications.js"></script>
+<link rel="stylesheet" href="chapters.css">
+<script defer src="journey.js"></script>
+<script defer src="chapters.js"></script>
 </head>
 <body>
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -26,26 +30,32 @@
 <a class="skip" href="#work">Skip to work</a>
 <header><div class="wrap bar">
 <a class="logo" href="#home" aria-label="Mohammad Elshaer home"><img src="assets/mark.svg" width="62" height="40" alt=""></a>
-<nav id="nav" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#work">Work</a><a href="#certifications">Certifications</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
-<a class="contact" href="#contact">Get in touch <svg><use href="#ne"/></svg></a>
-<button class="toggle" aria-controls="nav" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+<nav id="nav" class="journey" aria-label="Main">
+  <canvas aria-hidden="true"></canvas>
+  <a href="#home" aria-current="location">Home</a>
+  <a href="#work">Work</a>
+  <a href="#certifications"><span>Certifications</span><span>Certs</span></a>
+  <a href="#experience"><span>Experience</span><span>Career</span></a>
+  <a href="#building"><span>Building</span><span>Builds</span></a>
+  <a href="#contact">Contact</a>
+</nav>
+<a class="resume" href="assets/Mohammad-Elshaer.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#ne"/></svg></a>
 </div></header>
 <main>
 <section id="home">
-<img class="sky" alt="" fetchpriority="high" src="assets/dunes.png">
+<img class="sky" alt="" fetchpriority="high" src="assets/dunes.webp">
 <div class="wrap intro">
-<div class="eyebrow">AI Solutions Engineer<a class="credential-link" href="#certifications">8 certifications <svg aria-hidden="true"><use href="#down"/></svg></a></div>
-<h1>Mohammad<br><em>Elshaer</em></h1>
-<p>I build tools that help engineers investigate AWS incidents and control what AI agents can access.</p>
-<div class="actions"><a class="button" href="#work">View my work <svg><use href="#down"/></svg></a><a class="resume" href="assets/Mohammad-Elshaer.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#ne"/></svg></a></div>
-</div>
+<h1><span>Mohammad</span> <span>Elshaer</span></h1>
+<div class="eyebrow"><span>AI Solutions Engineer</span><a class="credential-link" href="#certifications">6× AWS Certified <svg aria-hidden="true"><use href="#down"/></svg></a></div>
 <div class="convergence" hidden role="group" aria-label="Explore projects and certifications by skill">
   <canvas width="1440" height="1120" aria-hidden="true"></canvas>
   <img class="orbit-mark" src="assets/mark.svg" alt="">
-  <button id="motion" hidden aria-label="Pause orbit" title="Pause orbit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7v10m6-10v10"/></svg></button>
   <button class="layer-trigger cloud" data-skill="cloud" aria-haspopup="dialog" aria-label="Cloud projects and certifications"><span class="layer-label">Cloud<svg aria-hidden="true"><use href="#ne"/></svg></span></button>
   <button class="layer-trigger ai" data-skill="ai" aria-haspopup="dialog" aria-label="AI projects and certifications"><span class="layer-label">AI<svg aria-hidden="true"><use href="#ne"/></svg></span></button>
   <button class="layer-trigger cyber" data-skill="cyber" aria-haspopup="dialog" aria-label="Cybersecurity projects and certifications"><span class="layer-label">Cybersecurity<svg aria-hidden="true"><use href="#ne"/></svg></span></button>
+</div>
+<p>I build tools that help engineers investigate AWS incidents and control what AI agents can access.</p>
+<div class="actions"><a class="button" href="#work">View my work <svg aria-hidden="true"><use href="#down"/></svg></a><a class="contact" href="#contact">Get in touch <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
 </div>
 <div class="wrap base">
 <div class="social">
@@ -56,7 +66,7 @@
 <div class="place"><svg><use href="#pin"/></svg>Northern Virginia <span></span> <time></time></div>
 </div>
 </section>
-<section id="work" class="wrap part"><div class="eyebrow" id="project-total" aria-live="polite">4 projects</div>
+<section id="work" class="wrap part"><div class="afterglow" aria-hidden="true"><canvas></canvas></div><div class="eyebrow" id="project-total" aria-live="polite">4 projects</div>
 <div class="work-heading"><h2>Selected <em>work</em></h2>
 <div class="filters" role="group" aria-label="Filter projects">
 <button data-filter="all" aria-pressed="true">All</button>
@@ -66,44 +76,156 @@
 <button data-filter="mobile" aria-pressed="false">iOS</button>
 </div></div><div class="grid"></div></section>
 <section class="wrap part credentials" id="certifications">
-<h2>Certifications</h2>
-<div class="cert-layout">
-<div class="record">
-<div class="seal"><svg viewBox="-150 -150 300 300" aria-hidden="true"><defs>
-<g id="petal"><ellipse cy="-100" rx="27" ry="42"/><ellipse cy="-100" rx="21" ry="42"/></g></defs>
-<use href="#petal" transform="rotate(0.0)"/><use href="#petal" transform="rotate(7.5)"/><use href="#petal" transform="rotate(15.0)"/><use href="#petal" transform="rotate(22.5)"/><use href="#petal" transform="rotate(30.0)"/><use href="#petal" transform="rotate(37.5)"/><use href="#petal" transform="rotate(45.0)"/><use href="#petal" transform="rotate(52.5)"/><use href="#petal" transform="rotate(60.0)"/><use href="#petal" transform="rotate(67.5)"/><use href="#petal" transform="rotate(75.0)"/><use href="#petal" transform="rotate(82.5)"/><use href="#petal" transform="rotate(90.0)"/><use href="#petal" transform="rotate(97.5)"/><use href="#petal" transform="rotate(105.0)"/><use href="#petal" transform="rotate(112.5)"/><use href="#petal" transform="rotate(120.0)"/><use href="#petal" transform="rotate(127.5)"/><use href="#petal" transform="rotate(135.0)"/><use href="#petal" transform="rotate(142.5)"/><use href="#petal" transform="rotate(150.0)"/><use href="#petal" transform="rotate(157.5)"/><use href="#petal" transform="rotate(165.0)"/><use href="#petal" transform="rotate(172.5)"/><use href="#petal" transform="rotate(180.0)"/><use href="#petal" transform="rotate(187.5)"/><use href="#petal" transform="rotate(195.0)"/><use href="#petal" transform="rotate(202.5)"/><use href="#petal" transform="rotate(210.0)"/><use href="#petal" transform="rotate(217.5)"/><use href="#petal" transform="rotate(225.0)"/><use href="#petal" transform="rotate(232.5)"/><use href="#petal" transform="rotate(240.0)"/><use href="#petal" transform="rotate(247.5)"/><use href="#petal" transform="rotate(255.0)"/><use href="#petal" transform="rotate(262.5)"/><use href="#petal" transform="rotate(270.0)"/><use href="#petal" transform="rotate(277.5)"/><use href="#petal" transform="rotate(285.0)"/><use href="#petal" transform="rotate(292.5)"/><use href="#petal" transform="rotate(300.0)"/><use href="#petal" transform="rotate(307.5)"/><use href="#petal" transform="rotate(315.0)"/><use href="#petal" transform="rotate(322.5)"/><use href="#petal" transform="rotate(330.0)"/><use href="#petal" transform="rotate(337.5)"/><use href="#petal" transform="rotate(345.0)"/><use href="#petal" transform="rotate(352.5)"/>
-<circle r="70" fill="#080c13"/><circle r="66"/><circle r="145"/></svg><strong>8</strong><span>credentials</span></div>
-<dl><div><dt>AWS</dt><dd>6</dd></div><div><dt>Specialties</dt><dd>2</dd></div><div><dt>Issuers</dt><dd>3</dd></div></dl>
+<div class="cert-heading">
+  <h2 id="cert-title">Certifications</h2>
+  <dl>
+    <div><dt>Total</dt><dd>8</dd></div>
+    <div><dt>AWS</dt><dd>6</dd></div>
+    <div><dt>Professional</dt><dd>1</dd></div>
+    <div><dt>Specialty</dt><dd>2</dd></div>
+  </dl>
+</div>
+<div class="gallery" role="region" aria-roledescription="carousel" aria-labelledby="cert-title" hidden>
+  <div class="vault">
+    <svg class="tracks" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="600" cy="159" rx="535" ry="111"/>
+      <ellipse cx="600" cy="159" rx="555" ry="120"/>
+      <ellipse cx="600" cy="159" rx="575" ry="129"/>
+    </svg>
+    <div class="dial" aria-hidden="true">
+      <svg viewBox="-155 -155 310 310">
+        <circle r="137"/><circle r="145" pathLength="360" stroke-dasharray=".2 2.8"/>
+        <g><path d="M0 -151v10M0 141v10M-151 0h10M141 0h10"/></g>
+      </svg>
+    </div>
+    <div class="underlights" aria-hidden="true"></div>
+    <div class="badges"></div>
+  </div>
+  <div class="cert-controls">
+    <button type="button" aria-label="Previous certification"><svg aria-hidden="true"><use href="#down"/></svg></button>
+    <span class="position" aria-hidden="true"></span>
+    <button type="button" aria-label="Next certification"><svg aria-hidden="true"><use href="#down"/></svg></button>
+  </div>
+  <div class="evidence">
+    <div class="proof">
+      <div>
+        <div class="cert-level"></div>
+        <h3></h3>
+        <details class="exam-notes">
+          <summary>Exam details</summary>
+          <div class="cert-facts"></div>
+          <div class="cert-context"></div>
+        </details>
+      </div>
+      <div>
+        <h4 class="cert-value"></h4>
+        <p></p>
+        <div class="cert-actions">
+          <button type="button" aria-haspopup="dialog"></button>
+          <a class="role-link" href="#experience" hidden></a>
+          <a class="issuer-link" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="cert-announcement" role="status"></span>
+  <details class="cert-list"><summary>All certifications</summary><div></div></details>
 </div>
 <div class="issuers">
 <h3>Amazon Web Services</h3>
 <ul data-issuer="AWS">
-<li data-skills="cloud">Solutions Architect <span>Professional</span></li>
-<li data-skills="cloud">Advanced Networking <span>Specialty</span></li>
-<li data-skills="cloud cyber">Security <span>Specialty</span></li>
-<li data-skills="cloud">Solutions Architect <span>Associate</span></li>
-<li data-skills="ai">AI Practitioner <span>Foundational</span></li>
-<li data-skills="cloud">Cloud Practitioner <span>Foundational</span></li>
+<li data-badge="sap" data-skills="cloud">Solutions Architect <span>Professional</span></li>
+<li data-badge="ans" data-skills="cloud">Advanced Networking <span>Specialty</span></li>
+<li data-badge="scs" data-skills="cloud cyber">Security <span>Specialty</span></li>
+<li data-badge="saa" data-skills="cloud">Solutions Architect <span>Associate</span></li>
+<li data-badge="aif" data-skills="ai">AI Practitioner <span>Foundational</span></li>
+<li data-badge="clf" data-skills="cloud">Cloud Practitioner <span>Foundational</span></li>
 </ul>
 <h3>Microsoft &amp; CompTIA</h3>
-<ul><li data-skills="cloud">Azure Fundamentals <span>Microsoft</span></li><li data-skills="cyber">Security+ <span>CompTIA</span></li></ul>
-</div></div></section>
-<section id="experience" class="wrap part split"><div><div class="eyebrow">Career</div><h2>Experience</h2></div>
-<div class="roles">
-<article><small>Aug 2026 – Present</small><h3>AI Solutions Engineer</h3><strong>Concept Plus</strong><p>I connect AI agents to the systems our internal teams use.</p></article>
-<article><small>Jun – Jul 2026</small><h3>AI Analyst Intern, Cyber</h3><strong>Deloitte</strong><p>I helped automate data validation and quality checks for audit teams.</p></article>
-<article><small>May 2025 – May 2026</small><h3>IT Specialist</h3><strong>Concept Plus</strong><p>I identified <strong>$30,000 in potential annual savings</strong> during an AWS infrastructure review.</p></article>
-<article><small>Oct 2024 – May 2025</small><h3>Lead Cloud Architect Intern</h3><strong>Ansuzs</strong><p>I designed AWS infrastructure for an application, from networking and compute to storage and monitoring.</p></article>
+<ul><li data-badge="azure" data-skills="cloud">Azure Fundamentals <span>Microsoft</span></li><li data-badge="plus" data-skills="cyber">Security+ <span>CompTIA</span></li></ul>
 </div></section>
-<section id="about" class="wrap part split"><div><div class="eyebrow">About</div><h2>Beyond <em>the cloud</em></h2></div>
-<div class="bio"><p>I’m Mohammad, a cybersecurity engineering senior at George Mason University. I expect to graduate in May 2027.</p>
-<p>One question keeps coming up in my work. How much access does an AI agent really need? I built Aegis and Warden to explore that question from two angles, investigating cloud logs and running security checks.</p>
-<p>Outside work, I’m building Hifz, the iPhone app I use to memorize the Quran. One of my favorite improvements was getting the recitation to flow naturally between verses.</p>
-</div></section>
+<section id="experience" class="wrap part career" aria-labelledby="experience-title">
+  <div class="career-header">
+    <h2 id="experience-title">Experience</h2>
+    <p>Cloud architecture, security and AI</p>
+  </div>
+  <ol class="timeline">
+    <li>
+      <div class="when">Aug 2026 <span>Present</span></div>
+      <div class="company concept"><img loading="lazy" src="assets/companies/conceptplus.svg" alt=""></div>
+      <article><h3>Concept Plus</h3><strong>AI Solutions Engineer</strong>
+        <p>I build connections between AI agents and the tools our teams use every day.</p></article>
+    </li>
+    <li>
+      <div class="when">Jun 2026 <span>Jul 2026</span></div>
+      <div class="company deloitte"><img loading="lazy" src="assets/companies/deloitte.svg" alt=""></div>
+      <article><h3>Deloitte</h3><strong>AI Analyst Intern, Cyber</strong>
+        <p>I helped audit teams automate data validation and quality checks.</p></article>
+    </li>
+    <li id="cost">
+      <div class="when">May 2025 <span>May 2026</span></div>
+      <div class="company concept"><img loading="lazy" src="assets/companies/conceptplus.svg" alt=""></div>
+      <article><h3>Concept Plus</h3><strong>IT Specialist</strong>
+        <p>I reviewed AWS infrastructure and identified <b>$30,000 in potential annual savings.</b></p></article>
+    </li>
+    <li id="ansuzs">
+      <div class="when">Oct 2024 <span>May 2025</span></div>
+      <div class="company ansuzs"><img loading="lazy" src="assets/companies/ansuzs.png" alt=""></div>
+      <article><h3>Ansuzs</h3><strong>Lead Cloud Architect Intern</strong>
+        <p>I designed the network, compute, storage and monitoring for an application on AWS.</p></article>
+    </li>
+  </ol>
+</section>
+<section id="building" class="wrap part lab" aria-labelledby="lab-title">
+  <span id="about" aria-hidden="true"></span>
+  <div class="lab-heading">
+    <div class="eyebrow">Work in progress</div>
+    <h2 id="lab-title">The Forge</h2>
+  </div>
+  <div class="machine" hidden>
+    <div class="chamber">
+      <canvas class="projection" width="1672" height="941" role="img" aria-label="A holographic terrain model on a desert workbench"></canvas>
+      <div class="forge-controls">
+        <button type="button" class="rebuild" aria-label="Replay preview" title="Replay preview"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+        <button type="button" class="freeze" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+      <span class="forge-status" aria-live="polite"></span>
+    </div>
+    <div class="models" role="group" aria-label="Choose a prototype"></div>
+  </div>
+  <details class="testing" open>
+    <summary>Interested in testing a beta?</summary>
+    <fieldset>
+      <legend>Choose your projects</legend>
+      <p>Pick the projects you’d like to try. I’ll email you when a build is ready.</p>
+      <label><input type="checkbox" value="Holographic workspace"><span><b>Holographic workspace</b><small>Concept</small><span>Move a 3D model with a gesture above your desk.</span></span></label>
+      <label><input type="checkbox" value="Jarvis"><span><b>Jarvis</b><small>Exploring</small><span>Ask about my projects, open a demo or reshape the hologram by voice.</span></span></label>
+      <label><input type="checkbox" value="LoopPrep"><span><b>LoopPrep</b><small>Prototype</small><span>Practice Amazon interviews with follow-up questions and a dedicated AWS Solutions Architect track.</span></span></label>
+      <label><input type="checkbox" value="Hifz for iPhone"><span><b>Hifz for iPhone</b><small>Personal build</small><span>Memorize Quran passages offline with continuous audio and one-word hints.</span></span></label>
+    </fieldset>
+    <div class="invite">
+      <a class="button" id="request-beta" aria-disabled="true" role="link" tabindex="0">Request an invite <svg aria-hidden="true"><use href="#mail"/></svg></a>
+      <button type="button" id="copy-request" disabled>Copy request</button>
+    </div>
+    <p class="draft-note" role="status">Select one or more projects to prepare an email.</p>
+    <textarea id="beta-fallback" aria-label="Beta request to copy" readonly hidden></textarea>
+  </details>
+</section>
 </main>
-<footer id="contact"><div class="wrap"><div class="eyebrow">Contact</div><h2>Let’s <em>talk.</em></h2>
-<div class="actions"><a class="button" href="mailto:mmelshaer@icloud.com">mmelshaer@icloud.com <svg><use href="#ne"/></svg></a><button id="copy">Copy email</button></div>
-<div class="end"><span>© Mohammad Elshaer</span><a href="https://github.com/melshae2">GitHub</a><a href="https://www.linkedin.com/in/mohammad-elshaer">LinkedIn</a><a href="#home">Back to top ↑</a></div></div></footer>
+<footer id="contact">
+  <canvas id="horizon" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="contact-heading">
+      <h2>Get in touch</h2>
+      <p>Have a role, a project, or a question about one of my builds?</p>
+    </div>
+    <div class="address">
+      <a href="mailto:mmelshaer@icloud.com">mmelshaer@icloud.com <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <button id="copy">Copy email</button>
+    </div>
+    <div class="end"><span>© Mohammad Elshaer</span><a href="https://github.com/melshae2">GitHub</a><a href="https://www.linkedin.com/in/mohammad-elshaer">LinkedIn</a><a class="to-top" href="#home">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+  </div>
+</footer>
 <dialog aria-labelledby="title">
   <button class="close" aria-label="Close">×</button>
   <section id="highlights" hidden aria-labelledby="skill-title">

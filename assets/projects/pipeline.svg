@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs>
+ <radialGradient id="sky" cx=".78" cy=".48" r=".72"><stop stop-color="#a74931"/><stop offset=".62" stop-color="#562b29"/><stop offset="1" stop-color="#321c20"/></radialGradient>
+ <linearGradient id="tile" x2=".84" y2=".4"><stop stop-color="#ffc183"/><stop offset="1" stop-color="#e5633c"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#b94125"/><stop offset=".5" stop-color="#f0844a"/><stop offset=".501" stop-color="#8a2b21"/><stop offset="1" stop-color="#ce4b21"/></linearGradient>
+ <pattern id="grid" width="100" height="50" patternUnits="userSpaceOnUse"><path d="M0 25L50 0 100 25 50 50Z" stroke="#ffc997" stroke-opacity=".2" fill="none"/></pattern>
+ <g id="layer" stroke-linejoin="round" stroke-width="2">
+  <path d="M-142 0V23L0 94L142 23V0" fill="url(#edge)" stroke="#ffae77"/>
+  <path d="M-142 0L0-71 142 0 0 71Z" fill="url(#tile)" stroke="#ffe6b8"/>
+  <path d="M-117 0L0-58 117 0 0 58Z" fill="none" stroke="#fff3d3" opacity=".5"/>
+  <path d="M86 40L119 24" stroke="#ffe2b8" stroke-dasharray="5 6" stroke-width="5"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V450H0z"/>
+<path d="M360 0H800V450H360z" fill="url(#grid)"/>
+<g transform="translate(600 125)">
+ <g fill="none" stroke="#ffc794" stroke-width="2"><path d="M-300 330L-50 205M70 170L220 95M106-53L225-113"/><path d="M-145 170V0M145 170V0" stroke-dasharray="5 7"/></g>
+ <use href="#layer" y="174"/><use href="#layer" y="87"/><use href="#layer"/>
+ <path d="M-53 0L-9 22 54-19" fill="none" stroke="#fff6d9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#ffdf9e"><circle cx="-222" cy="291" r="6"/><circle cx="173" cy="-87" r="6"/><circle cx="145" cy="133" r="5"/></g>
+</g>
+</svg>

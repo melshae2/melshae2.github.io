@@ -1,31 +1,10 @@
 const $ = selector => document.querySelector(selector);
 const header = $('header');
-const toggle = $('.toggle');
 const links = [...document.querySelectorAll('nav a')];
-function menu(open) {
-  header.classList.toggle('open',open);
-  if (open) links[0].focus({preventScroll:true});
-  toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',open ? 'Close navigation' : 'Open navigation');
-}
-header.addEventListener('focusout',e=>{
-  if (header.classList.contains('open') && e.target.closest('nav') &&
-      !e.relatedTarget?.closest('nav') && e.relatedTarget!==toggle) menu(false);
-});
-toggle.onclick = () => menu(!header.classList.contains('open'));
-document.addEventListener('click', e=>{
-  if (!toggle.contains(e.target)) menu(false);
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && header.classList.contains('open')) {
-    menu(false);
-    toggle.focus();
-  }
-});
 function syncHeader(){
   header.classList.toggle('solid',scrollY>30);
   const atEnd = innerHeight+scrollY >= document.documentElement.scrollHeight-2;
-  const active = atEnd ? (location.hash==='#contact' ? null : links.at(-1)) :
+  const active = atEnd ? links[links.length-1] :
     links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.34).pop();
   const previous = header.querySelector('[aria-current]');
   if (previous === (active || null)) return;
@@ -41,7 +20,6 @@ addEventListener('scroll',()=>{
   });
 },{passive:true});
 addEventListener('resize',syncHeader);
-matchMedia('(max-width: 940px)').addEventListener('change',()=>menu(false));
 syncHeader();
 const localClock = new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});
 function tick() { $('time').textContent=localClock.format(new Date()); }
@@ -79,22 +57,78 @@ dialog.addEventListener('cancel', event => {
     back.click();
   }
 });
+// Local illustrations of the decisions described in the case studies.
+const examples = {
+  aegis: {
+    heading: 'Investigate an AWS error',
+    prompt: 'Choose a symptom from the sample logs.',
+    options: [
+      ['Timeout', 'Task timed out after 3 seconds', 'Check the duration of the last downstream call before changing the timeout.'],
+      ['Access denied', 'AccessDenied · s3:GetObject', 'Compare the execution role and bucket policy for the requested object.']
+    ]
+  },
+  warden: {
+    heading: 'Test the agent’s permissions',
+    prompt: 'The MCP server exposes one read-only check. Choose a request.',
+    options: [
+      ['Inspect build', 'Allowed', 'The agent can read the security report through the approved check.'],
+      ['Change build', 'Unavailable', 'Warden exposes no operation to change a build. A prompt cannot grant that permission.']
+    ]
+  },
+  pipeline: {
+    heading: 'Would this release ship?',
+    prompt: 'Choose the most severe finding from the source and dependency scans.',
+    options: [
+      ['Medium', 'Continue to review', 'Keep the finding in the report so the team can follow up.'],
+      ['High', 'Release blocked', 'Fix the high-severity issue and rerun the pipeline.'],
+      ['Critical', 'Release blocked', 'Resolve the critical finding before the release can proceed.']
+    ]
+  }
+};
+function exampleView(key) {
+  const demo=examples[key];
+  if (!demo) return '<figure class="player"><img src="assets/projects/player.webp" alt="Hifz passage selection, recitation and repeat controls"><figcaption>Hifz web player<br>Offline practice</figcaption></figure>';
+  return '<div class="example"><h3>'+demo.heading+'</h3><p>'+demo.prompt+'</p><div>'+
+    demo.options.map(([label])=>'<button aria-pressed="false">'+label+'</button>').join('')+
+    '</div><section aria-live="polite"><strong></strong><p></p></section><small>Simulation with sample data</small></div>';
+}
+function setupExample(key) {
+  const demo=examples[key];
+  if (!demo) return;
+  const buttons=study.querySelectorAll('.example button');
+  buttons.forEach((button,i)=>{
+    button.onclick=()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const [,result,reason]=demo.options[i];
+      study.querySelector('.example strong').textContent=result;
+      study.querySelector('.example section p').textContent=reason;
+    };
+  });
+  buttons[0].click();
+}
+function workPreview(key) {
+  if(key==='hifz') return '<span class="practice"><span>Hifz<small>Web player</small></span><img loading="lazy" src="assets/projects/player.webp" alt=""></span>';
+  const [title,subtitle]={
+    aegis:['Aegis','AWS investigations'],
+    warden:['Warden','Agent permissions'],
+    pipeline:['Pipeline','DevSecOps']
+  }[key];
+  return '<span class="illustration"><img loading="lazy" src="assets/projects/'+key+'.svg" alt=""><span>'+title+'<small>'+subtitle+'</small></span></span>';
+}
 function showStudy(project, index, source) {
   selectedProject = source;
   listScroll = dialog.scrollTop;
   const sections = [
-    ['Temporary access','The reviewer selects a log source and an issue type. AWS STS provides temporary credentials for the investigation.'],
-    ['Investigation','The Amazon Bedrock agent examines CloudWatch logs and suggests a next step. The reviewer can start with a symptom.'],
-    ['Audit trail','Aegis records the actions behind each finding. The reviewer can inspect cost and latency for that investigation.']
+    ['Overview', '<h3 class="question">'+project.question+'</h3><p>'+project.problem+'</p><p>'+project.approach+'</p><p class="outcome">'+project.outcome+'</p>'],
+    ['How it works', '<ol class="studyPath">'+project.steps.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>'],
+    [project.artwork==='hifz'?'Player':'Try it',exampleView(project.artwork)]
   ];
-  const overview='<p class="outcome">'+project.outcome+'</p><h3>The problem</h3><p>'+project.problem+'</p>';
-  const views='<div class="studyTabs" role="tablist" aria-label="Case study view">'+
-    ['Overview','Technical detail'].map((name,i)=>'<button role="tab" id="studyTab'+i+'" aria-selected="'+(!i)+'" aria-controls="studyPanel'+i+'" tabindex="'+(i?-1:0)+'">'+name+'</button>').join('')+
-    '</div><section id="studyPanel0" role="tabpanel" aria-labelledby="studyTab0" tabindex="0">'+overview+'</section>'+
-    '<section id="studyPanel1" role="tabpanel" aria-labelledby="studyTab1" tabindex="0" hidden><ol class="studyPath">'+
-    sections.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol></section>';
-  study.innerHTML = projectArt(index)+'<div class="copy"><div class="eyebrow">'+project.category+'</div><h2 id="title">'+project.title+'</h2>'+projectTags(project)+
-    (project.title==='Aegis'?views:overview+'<h3>What I built</h3><p>'+project.approach+'</p>')+'</div>';
+  const tablist=sections.map(([name],i)=>'<button role="tab" id="studyTab'+i+'" aria-selected="'+(!i)+'" aria-controls="studyPanel'+i+'" tabindex="'+(i?-1:0)+'">'+name+'</button>').join('');
+  const panels=sections.map(([,content],i)=>'<section id="studyPanel'+i+'" role="tabpanel" aria-labelledby="studyTab'+i+'" tabindex="0"'+(i?' hidden':'')+'>'+content+'</section>').join('');
+  study.style.setProperty('--project-accent', project.accent);
+  study.innerHTML='<div class="cover">'+projectArt(index)+'<div class="caption"><span>'+project.category+'</span><h2 id="title">'+project.title+'</h2>'+projectTags(project)+'</div></div>'+
+    '<div class="copy"><div class="studyTabs" role="tablist" aria-label="Case study view">'+tablist+'</div>'+panels+'</div>';
+  setupExample(project.artwork);
   const tabs=[...study.querySelectorAll('[role=tab]')];
   const activate = active => {
     tabs.forEach(tab=>{
@@ -108,7 +142,7 @@ function showStudy(project, index, source) {
   tabs.forEach((tab,i)=>{
     tab.onclick=()=>activate(tab);
     tab.onkeydown=e=>{
-      const next={ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1}[e.key];
+      const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
       if(next===undefined)return;
       e.preventDefault();
       activate(tabs[next]);
@@ -117,8 +151,9 @@ function showStudy(project, index, source) {
   showPanel(study);
   if (source) back.focus({preventScroll:true});
 }
-function projectArt(index, deferred=false) {
-  return '<img '+(deferred?'loading="lazy" decoding="async" ':'')+'src="assets/'+index+'.svg" alt="">';
+function projectArt(index) {
+  const file=window.projects[index].artwork;
+  return '<img src="assets/projects/'+file+'.jpg" width="1672" height="941" alt="">';
 }
 function projectTags(project) {
   return '<span class="tags">'+project.tags.map(tag=>'<span>'+tag+'</span>').join('')+'</span>';
@@ -128,7 +163,11 @@ window.projects.forEach((project,index)=>{
   card.className='project';
   card.setAttribute('aria-label','Read case study for '+project.title);
   card.setAttribute('aria-haspopup','dialog');
-  card.innerHTML='<span class="art">'+projectArt(index,true)+'</span><span class="name">'+project.title+'<svg><use href="#ne"/></svg></span><span class="description">'+project.summary+'</span>'+projectTags(project);
+  card.style.setProperty('--project-accent',project.accent);
+  card.innerHTML='<span class="art">'+workPreview(project.artwork)+'</span>'+
+    '<span class="project-category">'+project.category+'</span>'+
+    '<span class="name">'+project.title+'<svg aria-hidden="true"><use href="#ne"/></svg></span>'+
+    '<span class="description">'+project.summary+'</span>';
   $('.grid').append(card);
   card.onclick=()=>showStudy(project,index);
 });
@@ -146,9 +185,8 @@ filters.forEach(filter=>filter.onclick=()=>{
   syncHeader();
 });
 
-const credentials = document.querySelectorAll('.issuers li');
-$('.credential-link').firstChild.textContent=credentials.length+' certifications ';
-$('.seal strong').textContent=credentials.length;
+const awsCount = document.querySelectorAll('.issuers [data-issuer="AWS"] li').length;
+$('.credential-link').firstChild.textContent=awsCount+'× AWS Certified ';
 $('#project-total').textContent=window.projects.length+' projects';
 
 // Use the same project records and credentials as the two full sections.
@@ -199,10 +237,10 @@ copy.setAttribute('aria-live','polite');
 let reset;
 copy.onclick=async()=>{
   clearTimeout(reset);
-  const email=$('footer .button');
+  const email=$('footer .address a');
   try{
     await navigator.clipboard.writeText(email.textContent.trim());
-    copy.textContent='Copied!';
+    copy.textContent='Copied';
   } catch {
     const r=document.createRange();
     r.selectNodeContents(email);
