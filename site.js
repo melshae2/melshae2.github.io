@@ -87,7 +87,7 @@ const examples = {
 };
 function exampleView(key) {
   const demo=examples[key];
-  if (key==='certbuddy') return '<div class="screens"><figure><img loading="lazy" width="960" height="924" src="assets/projects/certbuddy-capture.webp" alt="A made-up practice question marked incorrect, with Cert Buddy’s “captured” label and dog badge in the corner"><figcaption>A miss captured on the repository’s mock practice page. The question is made up.</figcaption></figure><figure><img loading="lazy" width="600" height="1080" src="assets/projects/certbuddy-popup.webp" alt="Cert Buddy popup showing five misses grouped by topic, with study notes underneath"><figcaption>The popup with made-up questions.</figcaption></figure></div>';
+  if (key==='certbuddy') return '<div class="screens"><figure><img loading="lazy" width="960" height="900" src="assets/projects/certbuddy-capture.webp" alt="A practice question marked incorrect, with Cert Buddy’s “captured” label in the corner"><figcaption>1. Miss a question and Cert Buddy saves it.</figcaption></figure><figure><img loading="lazy" width="567" height="792" src="assets/projects/certbuddy-panel.webp" alt="Cert Buddy’s panel, with topics and a box for why it was missed"><figcaption>2. Open the panel to note why you missed it.</figcaption></figure><figure><img loading="lazy" width="800" height="1260" src="assets/projects/certbuddy-popup.webp" alt="Cert Buddy popup with five misses grouped into four topics, and study notes underneath"><figcaption>3. The popup groups your misses by topic.</figcaption></figure><p>Shown on a demo page with made-up questions.</p></div>';
   if (!demo) return '<figure class="player"><img src="assets/projects/player.webp" alt="Hifz web player with surah and ayah menus, the verse, playback buttons and repeat settings"><figcaption>Hifz web player<br>Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></figcaption></figure>';
   return '<div class="example"><h3>'+demo.heading+'</h3><p>'+demo.prompt+'</p><div>'+
     demo.options.map(([label])=>'<button aria-pressed="false">'+label+'</button>').join('')+
@@ -111,7 +111,7 @@ function studyPath(items) {
   return '<ol class="studyPath">'+items.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>';
 }
 function workPreview(key) {
-  if(key==='certbuddy') return '<span class="practice certbuddy"><span>Cert Buddy<small>Chrome extension</small></span><img loading="lazy" src="assets/projects/certbuddy-popup.webp" alt=""></span>';
+  if(key==='certbuddy') return '<span class="practice certbuddy"><span><img class="dog" loading="lazy" src="assets/projects/certbuddy-dog.webp" alt="">Cert Buddy<small>Chrome extension</small></span><img loading="lazy" src="assets/projects/certbuddy-popup.webp" alt=""></span>';
   if(key==='hifz') return '<span class="practice"><span>Hifz<small>Web player</small></span><img loading="lazy" src="assets/projects/player.webp" alt=""></span>';
   const [title,subtitle]={
     aegis:['Aegis','AWS investigations'],

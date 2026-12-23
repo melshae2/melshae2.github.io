@@ -126,7 +126,8 @@ dialog:has(#study:not([hidden])){width:min(94%,1050px);background:#0c111a;scroll
   .cover{min-height:clamp(200px,56vw,298px)}
   .cover img{height:100%;object-position:center 45%}
   .cover:before{background:linear-gradient(transparent 18%,#04091385 51%,#0c111a 100%)}
-  .cover:has(img[src*="certbuddy"]):before{background:linear-gradient(transparent 22%,#0c111a 54%)}
+  .cover:has(img[src*="certbuddy"]):before{background:linear-gradient(transparent 50%,#0c111a 62%)}
+  .cover img[src*="certbuddy"]{height:62%;object-position:center 20%}
   .caption{padding:40px 6% 12px}
   .caption h2{margin-top:3px;font-size:clamp(29px,8vw,44px)}
   .caption .tags{font-size:13px;gap:3px 12px;margin-top:9px}
@@ -484,8 +485,9 @@ dialog:has(#highlights:not([hidden])){scroll-padding-top:100px}
 .art-credit{margin:28px 0 0;font-size:13px}
 @media(min-width:841px){.cover img[src*="certbuddy"]{height:min(78%,525px);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}}
 .practice.certbuddy{background:#1a2740;gap:7%;font-size:8cqw}
-.practice.certbuddy img{width:33%;border-radius:2cqw}
-.screens{display:grid;gap:24px}.screens figure{margin:0;font-size:14px}
+.practice.certbuddy>img{width:36%;border-radius:2cqw}
+.practice.certbuddy .dog{width:21cqw;margin:0 0 2cqw;border-radius:0}
+.screens{display:grid;gap:24px}.screens figure{margin:0;font-size:14px}.screens p{margin:0;font-size:14px;color:var(--muted)}
 .screens img{display:block;max-width:100%;height:auto;max-height:52svh;width:auto;border-radius:10px;border:1px solid var(--rule);margin-bottom:8px}
 .copy h3.decisions{margin:28px 0 16px;padding-top:20px;border-top:1px solid var(--rule)}
 .player{display:flex;align-items:center;gap:6%;margin:0;font-size:14px}
