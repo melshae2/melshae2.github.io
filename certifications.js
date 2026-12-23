@@ -29,11 +29,11 @@
       example:'At Ansuzs, I designed the network that connected an application’s servers, storage and monitoring tools.'
     },
     scs: {
-      date:'Jan 2025', tone:'#8454e0', project:'Warden',
+      date:'Jan 2025', tone:'#8454e0', project:'Aegis',
       exam:['security-specialty',65,170],
       context:'AWS designed this exam for people with 5 years in IT security and 2+ years protecting systems on AWS.',
       value:'How much access does an AI agent need?',
-      example:'I built Warden so an AI agent can run only the security checks a team has approved.'
+      example:'I built Aegis so its AI agent uses temporary access to read AWS logs, and its actions are recorded for review.'
     },
     saa: {
       date:'Dec 2024', tone:'#4088ed', project:'Aegis',
