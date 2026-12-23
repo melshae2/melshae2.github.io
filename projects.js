@@ -49,18 +49,24 @@ window.projects = [
     title: "Hifz",
     artwork: "hifz",
     accent: "#93dccb",
-    skills: { mobile: "Practice Quran memorization offline on iPhone." },
-    category: "iOS development",
-    summary: "Loop a Quran passage on iPhone and keep the reciter’s natural rhythm.",
+    skills: { mobile: "Practice Quran memorization by repetition on iPhone or the web." },
+    category: "iOS and web",
+    summary: "Memorize the Quran by repeating a chosen range of ayahs.",
     tags: ["SwiftUI", "AVFoundation", "Arabic typography"],
+    repo: "https://github.com/melshae2/hifz",
     question: "Why did my recitation stop at every verse?",
     problem: "I practice by listening to a few verses on repeat. Every time the player switched files, a small gap broke the rhythm I was trying to memorize.",
-    approach: "I made the iPhone play the passage as one local track. The Arabic highlighting follows the audio. When I recite from memory, I can reveal a single word if I get stuck.",
-    outcome: "I use Hifz for my own practice. Automated checks cover layouts for all 114 surahs and playback samples from five reciters.",
+    approach: "Hifz is a web page for the Mac and a SwiftUI iPhone app. Pick a surah and an ayah range, repeat each ayah or the whole passage, leave a silent gap to recite back, change speed or hide the text. The public version includes no recitations: you add your own audio files.",
+    outcome: "I use Hifz for my own practice. An automated check confirms that the Quran text still matches the Tanzil Project’s file, with all 114 surahs and 6,236 ayahs. Built with AI coding tools, including Claude Code.",
     steps: [
-      ["Choose a passage", "For example, I can select verses 1 through 5 of Al-Muddaththir, choose a reciter and set the gap between verses to zero."],
-      ["Build a continuous track", "AVFoundation decodes the selected audio into a temporary track on the phone. Each verse keeps a start time within the passage."],
-      ["Follow the reciter", "The player uses those times to move the highlight, then loops back to verse 1. Focus mode hides the text for recall practice."]
+      ["Choose a passage", "Pick a surah, the first and last ayah, and how often to repeat."],
+      ["Listen and repeat", "The player moves through the ayahs you chose. The iPhone app also has a “Build up” mode and lock-screen controls."],
+      ["Recite from memory", "Set a silent gap after the audio, or hide the text. The iPhone app can reveal it a word at a time."]
+    ],
+    decisions: [
+      ["Check the text, never edit it", "The Quran text is the Tanzil Project’s file, kept exactly as downloaded. A checksum and verse-by-verse comparison catch changes."],
+      ["Join the audio on the phone", "For continuous passage playback, the iPhone app joins the audio into one local track and keeps each ayah’s start time, so the text can follow."],
+      ["Play the pause as audio", "The iPhone app generates silence for the recite-back gap because a timer alone can stop while the screen is locked."]
     ]
   },
   {
@@ -82,6 +88,30 @@ window.projects = [
       ["Inspect the source", "GitLab CI runs static application security testing (SAST) to flag risks in the code being reviewed."],
       ["Check the dependencies", "A software bill of materials (SBOM) identifies the packages in the build, so the checks also cover code the team imports."],
       ["Decide whether to release", "A high or critical finding blocks the build. A lower-severity finding stays in the report for follow-up."]
+    ]
+  },
+  {
+    title: "Cert Buddy",
+    artwork: "certbuddy",
+    accent: "#8cbcff",
+    skills: { cloud: "Track missed AWS practice-exam questions by topic." },
+    category: "Browser extension",
+    summary: "Save the practice-exam questions you miss and see which topics to review.",
+    tags: ["Chrome extension", "Manifest V3", "JavaScript"],
+    repo: "https://github.com/melshae2/cert-buddy",
+    question: "Which topics are costing you points?",
+    problem: "I built this while studying for the AWS SAP-C02 exam. My practice scores didn’t tell me what to study next.",
+    approach: "Cert Buddy is a Chrome extension for Tutorials Dojo and Udemy practice exams. When the site reveals a wrong answer, it saves the question, your answer and the correct one, then groups misses by topic. Automatic topics cover AWS SAP-C02, and Udemy support is more limited. It asks before saving anything, has no account or server, and makes no network requests. It is not affiliated with AWS, Udemy or Tutorials Dojo.",
+    outcome: "273 automated checks cover saving, deleting, capturing and the popup, using made-up questions and a mock practice page. Built with AI coding tools, including Claude Code.",
+    steps: [
+      ["Take a practice exam", "Answer as usual. You can log how sure you are, and Deep mode asks before the answer is revealed on Tutorials Dojo."],
+      ["Capture the miss", "A small “captured” label appears. Open it to note why you missed the question."],
+      ["Review by topic", "The popup groups a session’s misses, ranks weak areas and lists the facts you marked to memorize."]
+    ],
+    decisions: [
+      ["Watch the result, not the click", "The extension looks for the site’s correct or incorrect result, so capture doesn’t depend on a save button."],
+      ["Merge retakes", "A fingerprint of the normalized question text keeps one record with a history of attempts."],
+      ["Keep data in the browser", "Records live in chrome.storage.local. If storage fills up, the oldest daily copies are dropped first to protect the live data. JSON export is the backup."]
     ]
   }
 ];

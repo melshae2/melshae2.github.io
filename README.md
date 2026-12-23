@@ -2,14 +2,15 @@
 
 [View the portfolio](https://melshae2.github.io/) · [Explore the projects](https://melshae2.github.io/#work) · [Try Jarvis](https://melshae2.github.io/#building)
 
-I build tools for investigating cloud incidents and controlling what AI agents can do. This site lets you try the ideas behind four of my projects in the browser.
+I build tools for investigating cloud incidents and controlling what AI agents can do. This site lets you try the ideas behind five of my projects in the browser.
 
 ## What to try
 
 - **Aegis** walks through an investigation using AWS logs.
 - **Warden** shows what happens when an AI agent requests a security check outside its permissions.
-- **Hifz** shows how I practice Quran memorization using an offline iPhone player.
+- **Hifz** shows how I practice Quran memorization by repetition. The text in its screenshot is from the [Tanzil Project](https://tanzil.net).
 - **DevSecOps Pipeline** shows how I decide which findings should stop a release.
+- **Cert Buddy** shows how missed practice-exam questions are grouped by topic.
 
 ## The Forge
 

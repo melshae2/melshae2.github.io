@@ -87,7 +87,8 @@ const examples = {
 };
 function exampleView(key) {
   const demo=examples[key];
-  if (!demo) return '<figure class="player"><img src="assets/projects/player.webp" alt="Hifz passage selection, recitation and repeat controls"><figcaption>Hifz web player<br>Offline practice</figcaption></figure>';
+  if (key==='certbuddy') return '<div class="screens"><figure><img loading="lazy" width="960" height="924" src="assets/projects/certbuddy-capture.webp" alt="A made-up practice question marked incorrect, with Cert Buddy’s “captured” label and dog badge in the corner"><figcaption>A miss captured on the repository’s mock practice page. The question is made up.</figcaption></figure><figure><img loading="lazy" width="600" height="1080" src="assets/projects/certbuddy-popup.webp" alt="Cert Buddy popup showing five misses grouped by topic, with study notes underneath"><figcaption>The popup with made-up questions.</figcaption></figure></div>';
+  if (!demo) return '<figure class="player"><img src="assets/projects/player.webp" alt="Hifz web player with surah and ayah menus, the verse, playback buttons and repeat settings"><figcaption>Hifz web player<br>Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></figcaption></figure>';
   return '<div class="example"><h3>'+demo.heading+'</h3><p>'+demo.prompt+'</p><div>'+
     demo.options.map(([label])=>'<button aria-pressed="false">'+label+'</button>').join('')+
     '</div><section aria-live="polite"><strong></strong><p></p></section><small>Simulation with sample data</small></div>';
@@ -106,7 +107,11 @@ function setupExample(key) {
   });
   buttons[0].click();
 }
+function studyPath(items) {
+  return '<ol class="studyPath">'+items.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>';
+}
 function workPreview(key) {
+  if(key==='certbuddy') return '<span class="practice certbuddy"><span>Cert Buddy<small>Chrome extension</small></span><img loading="lazy" src="assets/projects/certbuddy-popup.webp" alt=""></span>';
   if(key==='hifz') return '<span class="practice"><span>Hifz<small>Web player</small></span><img loading="lazy" src="assets/projects/player.webp" alt=""></span>';
   const [title,subtitle]={
     aegis:['Aegis','AWS investigations'],
@@ -119,9 +124,11 @@ function showStudy(project, index, source) {
   selectedProject = source;
   listScroll = dialog.scrollTop;
   const sections = [
-    ['Overview', '<h3 class="question">'+project.question+'</h3><p>'+project.problem+'</p><p>'+project.approach+'</p><p class="outcome">'+project.outcome+'</p>'],
-    ['How it works', '<ol class="studyPath">'+project.steps.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>'],
-    [project.artwork==='hifz'?'Player':'Try it',exampleView(project.artwork)]
+    ['Overview', '<h3 class="question">'+project.question+'</h3><p>'+project.problem+'</p><p>'+project.approach+'</p><p class="outcome">'+project.outcome+'</p>'+
+      (project.artwork==='hifz'?'<p>Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>.</p>':'')+
+      (project.repo?'<p><a href="'+project.repo+'" target="_blank" rel="noopener">'+project.title+' on GitHub</a></p>':'')],
+    ['How it works', studyPath(project.steps)+(project.decisions?'<h3 class="decisions">Engineering decisions</h3>'+studyPath(project.decisions):'')],
+    [{hifz:'Player',certbuddy:'Screens'}[project.artwork]||'Try it',exampleView(project.artwork)]
   ];
   const tablist=sections.map(([name],i)=>'<button role="tab" id="studyTab'+i+'" aria-selected="'+(!i)+'" aria-controls="studyPanel'+i+'" tabindex="'+(i?-1:0)+'">'+name+'</button>').join('');
   const panels=sections.map(([,content],i)=>'<section id="studyPanel'+i+'" role="tabpanel" aria-labelledby="studyTab'+i+'" tabindex="0"'+(i?' hidden':'')+'>'+content+'</section>').join('');
@@ -182,6 +189,7 @@ filters.forEach(filter=>filter.onclick=()=>{
     if (!card.hidden) count++;
   });
   $('#project-total').textContent=count+(count===1?' project':' projects');
+  $('.art-credit').hidden=category!=='all' && category!=='mobile';
   syncHeader();
 });
 
