@@ -1,0 +1,21 @@
+@font-face{font-family:Marcellus;src:url(assets/Marcellus-Regular.ttf) format('truetype');font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#080c13;color:#fcf7ed;font:400 16px/1.5 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}p,h1{margin:0}img,video{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:2px solid #edc98d;outline-offset:5px}
+.w{width:min(1360px,100% - 64px);margin:auto}
+.hero{background:linear-gradient(0deg,#080c13 0,#080c1300 45%),linear-gradient(#0509148c,#05091400 60%),url(assets/dunes.webp) 60% center/cover;padding-bottom:300px}
+header{display:flex;justify-content:space-between;align-items:center;height:96px}header img{width:52px;height:auto}
+nav{display:flex;gap:28px}nav a,footer a{display:flex;align-items:center;min-height:44px}nav a:hover,footer a:hover{color:#edc98d}
+h1{font:400 clamp(46px,8vw,116px)/1 Marcellus,serif;letter-spacing:-.025em;padding-top:90px}
+.role{font-size:20px;color:#e6e3dd;margin-top:20px}
+main{margin-top:-232px;display:grid;grid-template-columns:repeat(12,1fr);gap:56px 28px}
+.full{grid-column:1/-1}.big{grid-column:span 8}.small{grid-column:span 4}.half{grid-column:span 6}
+.t{display:flex;flex-direction:column}.art{position:relative;overflow:hidden;border-radius:16px;background:#0f1521;aspect-ratio:16/9}
+.big img{object-position:top}
+.small .art{flex:1;aspect-ratio:auto;min-height:0}
+.small img{position:absolute;height:auto;top:11%;left:50%;transform:translateX(-50%);border-radius:18px;box-shadow:0 24px 60px #0007}
+.hifz .art{background:url(assets/projects/hifz.jpg) center/cover}.hifz img{width:62%}.cert .art{background:#1f6fe0}.cert img{width:76%}
+.t p{display:flex;justify-content:space-between;gap:16px;padding-top:14px}.t b{font-weight:500;font-size:19px}.t span{color:#a9aebb;align-self:center}.t:hover b{color:#edc98d}
+footer{display:flex;flex-wrap:wrap;gap:0 28px;padding:88px 0 40px;color:#d3d3d9}
+@media(max-width:800px){.w{width:calc(100% - 36px)}.hero{padding-bottom:210px}header{height:80px}h1{padding-top:56px}.role{font-size:17px;margin-top:14px}
+main{margin-top:-150px;gap:36px;grid-template-columns:1fr}main .t{grid-column:1/-1}.small .art{aspect-ratio:1;flex:none}.t p{padding-top:10px}.t span{font-size:15px;text-align:right}nav{gap:20px}footer{padding-top:56px}}

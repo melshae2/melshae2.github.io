@@ -32,21 +32,21 @@ window.projects = [
     accent: "#9bd9fa",
     featuredIn: "cloud",
     skills: {
-      cloud: "Investigate errors in CloudWatch using temporary AWS credentials.",
-      ai: "A Bedrock agent investigates CloudWatch logs and suggests what to check next.",
-      cyber: "Limit access to logs and record the agent’s actions for review."
+      cloud: "Diagnose failed AWS jobs from their CloudWatch logs.",
+      ai: "Rules make the diagnosis. Claude on Amazon Bedrock explains the same evidence.",
+      cyber: "Read logs with least-privilege IAM roles defined in Terraform."
     },
     category: "Cloud operations",
-    summary: "Investigate an AWS error without writing a log query.",
-    tags: ["Amazon Bedrock", "CloudWatch", "AWS STS"],
-    question: "Where do you start when all you have is an error message?",
-    problem: "Reviewers could describe what went wrong, but finding the right logs in CloudWatch meant asking an engineer for help.",
-    approach: "I built a guided investigation. The reviewer picks a log source and a symptom. A Bedrock agent looks for evidence and recommends the next check.",
-    outcome: "In my capstone demo, reviewers could see what the agent checked, how long it took and what each investigation cost.",
+    summary: "Find out why an AWS job failed, with the log records to back it up.",
+    tags: ["Amazon Bedrock", "CloudWatch", "Terraform"],
+    question: "Can you check how the tool reached its answer?",
+    problem: "I designed Aegis for a capstone in July. That design passed findings between several AI agents, and I couldn’t trace how they would reach a diagnosis.",
+    approach: "In November I rebuilt a simpler version on my own AWS account. Fixed queries collect the logs, rules I can inspect make the diagnosis, and Claude explains it from the same records.",
+    outcome: "Every finding points back to the log records behind it. When the records are missing, Aegis says so instead of giving an all-clear.",
     steps: [
-      ["Choose a log source", "The reviewer narrows the search to a source and an issue type before the agent starts reading logs."],
-      ["Grant temporary access", "AWS STS issues short-lived credentials. The Bedrock agent searches CloudWatch within that scope."],
-      ["Review the evidence", "Aegis returns findings and a suggested next step. The action log, latency and cost stay with the investigation."]
+      ["Collect the evidence", "Fixed CloudWatch Logs Insights queries pull the failed job’s records. Aegis saves exactly what each query returned."],
+      ["Make the diagnosis", "Inspectable rules decide what went wrong. If the records are missing, the answer is “undetermined.”"],
+      ["Explain the finding", "Claude Sonnet on Amazon Bedrock reads the same records and explains the result, citing the ones it used."]
     ]
   },
   {

@@ -60,11 +60,12 @@ dialog.addEventListener('cancel', event => {
 // Local illustrations of the decisions described in the case studies.
 const examples = {
   aegis: {
-    heading: 'Investigate an AWS error',
-    prompt: 'Choose a symptom from the sample logs.',
+    heading: 'Diagnose a failed job',
+    prompt: 'Choose what the sample logs show.',
     options: [
       ['Timeout', 'Task timed out after 3 seconds', 'Check the duration of the last downstream call before changing the timeout.'],
-      ['Access denied', 'AccessDenied · s3:GetObject', 'Compare the execution role and bucket policy for the requested object.']
+      ['Access denied', 'AccessDenied · s3:GetObject', 'Compare the execution role and bucket policy for the requested object.'],
+      ['No records', 'Undetermined', 'The records are missing, so Aegis won’t call the job healthy.']
     ]
   },
   pipeline: {
@@ -113,7 +114,7 @@ function workPreview(key) {
   if(key==='certbuddy') return '<span class="practice certbuddy"><span><img class="dog" loading="lazy" src="assets/projects/certbuddy-dog.webp" alt="">Cert Buddy<small>Chrome extension</small></span><img loading="lazy" src="assets/projects/certbuddy-popup.webp" alt=""></span>';
   if(key==='hifz') return '<span class="practice"><span>Hifz<small>Web player</small></span><img loading="lazy" src="assets/projects/player.webp" alt=""></span>';
   const [title,subtitle]={
-    aegis:['Aegis','AWS investigations'],
+    aegis:['Aegis','AWS job diagnosis'],
     pipeline:['Pipeline','DevSecOps']
   }[key];
   return '<span class="illustration"><img loading="lazy" src="assets/projects/'+key+'.svg" alt=""><span>'+title+'<small>'+subtitle+'</small></span></span>';
@@ -202,6 +203,14 @@ filters.forEach(filter=>filter.onclick=()=>{
   $('.art-credit').hidden=category!=='all' && category!=='mobile';
   syncHeader();
 });
+
+// Links from the home page open a case study directly.
+const openFromLink=()=>{
+  const index=window.projects.findIndex(p=>location.hash==='#project-'+p.artwork);
+  if(index>=0){$('#work').scrollIntoView({behavior:'instant'});showStudy(window.projects[index],index)}
+};
+addEventListener('hashchange',openFromLink);
+openFromLink();
 
 const awsCount = document.querySelectorAll('.issuers [data-issuer="AWS"] li').length;
 $('.credential-link').firstChild.textContent=awsCount+'× AWS Certified ';

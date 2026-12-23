@@ -33,14 +33,14 @@
       exam:['security-specialty',65,170],
       context:'AWS designed this exam for people with 5 years in IT security and 2+ years protecting systems on AWS.',
       value:'How much access does an AI agent need?',
-      example:'I built Aegis so its AI agent uses temporary access to read AWS logs, and its actions are recorded for review.'
+      example:'I built Aegis to read AWS logs with least-privilege access, defined in Terraform.'
     },
     saa: {
       date:'Dec 2024', tone:'#4088ed', project:'Aegis',
       exam:['solutions-architect-associate',65,130],
       context:'AWS recommends at least a year of hands-on experience designing cloud systems for this exam.',
-      value:'From a symptom to the right logs',
-      example:'In Aegis, I connected an AI assistant to cloud logs so engineers can start an investigation by describing a symptom.'
+      value:'From a failed job to the right logs',
+      example:'In Aegis, fixed CloudWatch queries collect the evidence an engineer needs to diagnose a failed job.'
     },
     clf: {
       date:'Nov 2024', tone:'#6a7690', role:['Concept Plus','#cost'],
@@ -54,7 +54,7 @@
       exam:['ai-practitioner',65,90],
       context:'This introductory exam covers practical uses of AI, its limits and how to use it responsibly.',
       value:'Can an engineer check the AI’s work?',
-      example:'Aegis records what the AI did and how much each investigation cost so an engineer can review its work.'
+      example:'Aegis saves the log records behind each diagnosis so an engineer can check the finding.'
     },
     azure: {
       date:'Jun 2026', tone:'#449adc', topic:'AZ-900',
