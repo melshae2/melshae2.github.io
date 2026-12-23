@@ -233,7 +233,7 @@
        (project||/case study|demo|^open it$/.test(q))){
       const index=window.projects.indexOf(topic);
       document.querySelectorAll('.grid .project')[index].click();
-      if(/demo|try it/.test(q))document.querySelector('#studyTab2').click();
+      if(/demo|try it/.test(q))document.querySelector('#studyTab2')?.click();
       return 'Opened '+topic.title+'.';
     }
     if(/loop prep|loopprep/.test(q))return choices[2].querySelector('span').textContent;
@@ -245,7 +245,7 @@
       if(/how|more|approach|work[s]?\b/.test(q))return 'From Mohammad’s notes on '+topic.title+' — '+topic.approach;
       if(project)return topic.title+' — '+topic.summary;
     }
-    return 'I’m Jarvis, a guide to Mohammad’s portfolio. Try “Open the Warden demo”, “certifications”, or “switch to ring”.';
+    return 'I’m Jarvis, a guide to Mohammad’s portfolio. Try “Open Mission Control”, “certifications”, or “switch to ring”.';
   }
   form.onsubmit=e=>{
     e.preventDefault();if(!input.value.trim())return;
@@ -281,7 +281,7 @@
     canvas.setAttribute('role',enabled?'button':'img');
     if(enabled){
       canvas.tabIndex=0;shapes();
-      if(!reply.textContent)reply.textContent='Drag to rotate. Tap to change shape. Ask me about Aegis, Warden or Hifz.';
+      if(!reply.textContent)reply.textContent='Drag to rotate. Tap to change shape. Ask me about Aegis, Mission Control or Hifz.';
     }else canvas.removeAttribute('tabindex');
   }
   document.addEventListener('keydown',e=>{

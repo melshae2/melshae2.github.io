@@ -67,14 +67,6 @@ const examples = {
       ['Access denied', 'AccessDenied · s3:GetObject', 'Compare the execution role and bucket policy for the requested object.']
     ]
   },
-  warden: {
-    heading: 'Test the agent’s permissions',
-    prompt: 'The MCP server exposes one read-only check. Choose a request.',
-    options: [
-      ['Inspect build', 'Allowed', 'The agent can read the security report through the approved check.'],
-      ['Change build', 'Unavailable', 'Warden exposes no operation to change a build. A prompt cannot grant that permission.']
-    ]
-  },
   pipeline: {
     heading: 'Would this release ship?',
     prompt: 'Choose the most severe finding from the source and dependency scans.',
@@ -85,8 +77,12 @@ const examples = {
     ]
   }
 };
+const shot=(file,alt,caption)=>'<figure><img loading="lazy" width="1440" height="810" src="assets/projects/'+file+'.webp" alt="'+alt+'"><figcaption>'+caption+'</figcaption></figure>';
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function exampleView(key) {
   const demo=examples[key];
+  if (key==='loopprep') return '<div class="screens">'+shot('loopprep-test','LoopPrep’s Test screen with an interview question, a choice of single question, mock interview or full loop, and a weekly practice record','Pick one question, a mock interview or a full loop.')+'</div>';
+  if (key==='careerstudio') return '<div class="screens">'+shot('careerstudio-role','Career Studio with a shortlist of roles on the left and the chosen role and résumé on the right','1. Choose a role and a résumé.')+shot('careerstudio-resume','Career Studio’s résumé step, with editable bullets and the terms the résumé supports','2. Review each suggested change before you download it.')+'<p>Shown with a fictional résumé and made-up jobs.</p></div>';
   if (key==='certbuddy') return '<div class="screens"><figure><img loading="lazy" width="960" height="900" src="assets/projects/certbuddy-capture.webp" alt="A practice question marked incorrect, with Cert Buddy’s “captured” label in the corner"><figcaption>1. Miss a question and Cert Buddy saves it.</figcaption></figure><figure><img loading="lazy" width="567" height="792" src="assets/projects/certbuddy-panel.webp" alt="Cert Buddy’s panel, with topics and a box for why it was missed"><figcaption>2. Open the panel to note why you missed it.</figcaption></figure><figure><img loading="lazy" width="800" height="1260" src="assets/projects/certbuddy-popup.webp" alt="Cert Buddy popup with five misses grouped into four topics, and study notes underneath"><figcaption>3. The popup groups your misses by topic.</figcaption></figure><p>Shown on a demo page with made-up questions.</p></div>';
   if (!demo) return '<figure class="player"><img src="assets/projects/player.webp" alt="Hifz web player with surah and ayah menus, the verse, playback buttons and repeat settings"><figcaption>Hifz web player<br>Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></figcaption></figure>';
   return '<div class="example"><h3>'+demo.heading+'</h3><p>'+demo.prompt+'</p><div>'+
@@ -111,11 +107,13 @@ function studyPath(items) {
   return '<ol class="studyPath">'+items.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>';
 }
 function workPreview(key) {
+  if(key==='missioncontrol') return '<video muted loop playsinline preload="none" poster="assets/projects/missioncontrol-card.webp" src="assets/projects/missioncontrol-card.mp4" aria-hidden="true" tabindex="-1"></video>';
+  if(key==='loopprep') return '<span class="window"><img loading="lazy" src="assets/projects/loopprep-test.webp" alt=""></span>';
+  if(key==='careerstudio') return '<span class="window light"><img loading="lazy" src="assets/projects/careerstudio-role.webp" alt=""></span>';
   if(key==='certbuddy') return '<span class="practice certbuddy"><span><img class="dog" loading="lazy" src="assets/projects/certbuddy-dog.webp" alt="">Cert Buddy<small>Chrome extension</small></span><img loading="lazy" src="assets/projects/certbuddy-popup.webp" alt=""></span>';
   if(key==='hifz') return '<span class="practice"><span>Hifz<small>Web player</small></span><img loading="lazy" src="assets/projects/player.webp" alt=""></span>';
   const [title,subtitle]={
     aegis:['Aegis','AWS investigations'],
-    warden:['Warden','Agent permissions'],
     pipeline:['Pipeline','DevSecOps']
   }[key];
   return '<span class="illustration"><img loading="lazy" src="assets/projects/'+key+'.svg" alt=""><span>'+title+'<small>'+subtitle+'</small></span></span>';
@@ -128,12 +126,15 @@ function showStudy(project, index, source) {
       (project.artwork==='hifz'?'<p>Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>.</p>':'')+
       (project.repo?'<p><a href="'+project.repo+'" target="_blank" rel="noopener">'+project.title+' on GitHub</a></p>':'')],
     ['How it works', studyPath(project.steps)+(project.decisions?'<h3 class="decisions">Engineering decisions</h3>'+studyPath(project.decisions):'')],
-    [{hifz:'Player',certbuddy:'Screens'}[project.artwork]||'Try it',exampleView(project.artwork)]
+    [{hifz:'Player',certbuddy:'Screens',loopprep:'Screens',careerstudio:'Screens'}[project.artwork]||'Try it',exampleView(project.artwork)]
   ];
+  if (project.artwork==='missioncontrol') sections.pop();
   const tablist=sections.map(([name],i)=>'<button role="tab" id="studyTab'+i+'" aria-selected="'+(!i)+'" aria-controls="studyPanel'+i+'" tabindex="'+(i?-1:0)+'">'+name+'</button>').join('');
   const panels=sections.map(([,content],i)=>'<section id="studyPanel'+i+'" role="tabpanel" aria-labelledby="studyTab'+i+'" tabindex="0"'+(i?' hidden':'')+'>'+content+'</section>').join('');
   study.style.setProperty('--project-accent', project.accent);
-  study.innerHTML='<div class="cover">'+projectArt(index)+'<div class="caption"><span>'+project.category+'</span><h2 id="title">'+project.title+'</h2>'+projectTags(project)+'</div></div>'+
+  const film=project.artwork==='missioncontrol'?'<figure class="film"><video controls muted playsinline preload="none" width="1440" height="900" poster="assets/projects/missioncontrol-poster.webp" src="assets/projects/missioncontrol.mp4" aria-label="A half-minute tour of Mission Control with no sound"></video></figure>':'';
+  study.classList.toggle('filmed',Boolean(film));
+  study.innerHTML='<div class="cover">'+(film||projectArt(index))+'<div class="caption"><span>'+project.category+'</span><h2 id="title">'+project.title+'</h2>'+projectTags(project)+(film?'<small>Half-minute tour, no sound. Made-up tasks.</small>':'')+'</div></div>'+
     '<div class="copy"><div class="studyTabs" role="tablist" aria-label="Case study view">'+tablist+'</div>'+panels+'</div>';
   setupExample(project.artwork);
   const tabs=[...study.querySelectorAll('[role=tab]')];
@@ -156,6 +157,7 @@ function showStudy(project, index, source) {
     };
   });
   showPanel(study);
+  if (!calm.matches) study.querySelector('.film video')?.play().catch(()=>{});
   if (source) back.focus({preventScroll:true});
 }
 function projectArt(index) {
@@ -167,7 +169,7 @@ function projectTags(project) {
 }
 window.projects.forEach((project,index)=>{
   const card=document.createElement('button');
-  card.className='project';
+  card.className=project.wide?'project wide':'project';
   card.setAttribute('aria-label','Read case study for '+project.title);
   card.setAttribute('aria-haspopup','dialog');
   card.style.setProperty('--project-accent',project.accent);
@@ -178,6 +180,14 @@ window.projects.forEach((project,index)=>{
   $('.grid').append(card);
   card.onclick=()=>showStudy(project,index);
 });
+
+// Play the card video only while it is on screen, and never with reduced motion.
+const cardVideo=$('.grid video');
+let cardSeen=false;
+const playCard=()=>cardSeen&&!calm.matches&&!dialog.open?cardVideo.play().catch(()=>{}):cardVideo.pause();
+new IntersectionObserver(([entry])=>{cardSeen=entry.isIntersecting;playCard()},{threshold:.25}).observe(cardVideo);
+calm.addEventListener('change',playCard);
+dialog.addEventListener('close',()=>{study.querySelector('.film video')?.pause();playCard()});
 
 const filters = document.querySelectorAll('[data-filter]');
 filters.forEach(filter=>filter.onclick=()=>{

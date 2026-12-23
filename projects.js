@@ -1,5 +1,32 @@
 window.projects = [
   {
+    title: "Mission Control",
+    artwork: "missioncontrol",
+    accent: "#ffc27a",
+    featuredIn: "ai",
+    wide: true,
+    skills: {
+      ai: "See what a team of AI agents is doing, and what is waiting for a decision."
+    },
+    category: "AI operations",
+    summary: "One screen for a team of AI agents: who is working, what comes next and what needs my approval.",
+    tags: ["Python", "JavaScript", "WebGL"],
+    question: "What are all my agents doing right now?",
+    problem: "I run Claude, Codex and Gemini on two Macs. Their work was spread across chat windows, so I kept losing track of what was running, what was stuck and what was waiting for me.",
+    approach: "Mission Control puts it on one page. A 3D view replays each handoff between agents. Below it, a task graph shows what depends on what, an org chart shows who is working, and a timeline shows how long each run took. Usage bars track how much of each plan is left.",
+    outcome: "I use it every day to run my own agents. The video shows the real dashboard with made-up tasks. Built with AI coding tools, including Claude Code.",
+    steps: [
+      ["Collect the activity", "A small Python server reads each agent’s status on both Macs and turns it into one feed."],
+      ["Show the handoffs", "The 3D view plays back who sent work to whom. The task graph marks the longest chain, so I can see what is holding up the rest."],
+      ["Ask for a decision", "Anything that needs me is marked in yellow. Agents wait for my approval before they publish."]
+    ],
+    decisions: [
+      ["Keep it on my own machine", "The page is served only on the local computer, and the server sends a fixed list of files."],
+      ["Say when data is old", "Each panel shows when it was last updated. If a reading stops, the page says so instead of showing the old number as current."],
+      ["Watch, don’t control", "The dashboard shows the work. Starting, approving and publishing happen elsewhere, so a stray click can’t set an agent off."]
+    ]
+  },
+  {
     title: "Aegis",
     artwork: "aegis",
     accent: "#9bd9fa",
@@ -20,29 +47,6 @@ window.projects = [
       ["Choose a log source", "The reviewer narrows the search to a source and an issue type before the agent starts reading logs."],
       ["Grant temporary access", "AWS STS issues short-lived credentials. The Bedrock agent searches CloudWatch within that scope."],
       ["Review the evidence", "Aegis returns findings and a suggested next step. The action log, latency and cost stay with the investigation."]
-    ]
-  },
-  {
-    title: "Warden",
-    artwork: "warden",
-    accent: "#c3b3f7",
-    featuredIn: "ai",
-    skills: {
-      cloud: "Run an MCP server on Amazon Bedrock AgentCore.",
-      ai: "Warden limits an agent to approved security checks.",
-      cyber: "Restrict which DevSecOps operations an agent can perform."
-    },
-    category: "AI security",
-    summary: "Give an AI agent access to one security check without handing it the whole tool.",
-    tags: ["MCP", "Bedrock AgentCore", "DevSecOps"],
-    question: "Who decides what an AI agent can run?",
-    problem: "A security tool might let someone inspect a build and also change it. An agent asked to inspect that build needs only the first operation.",
-    approach: "I put a Model Context Protocol (MCP) server between the agent and the tool. I choose which operations the server makes available.",
-    outcome: "In the prototype, an agent can request an approved check. A prompt alone can’t expose an operation I left out of Warden.",
-    steps: [
-      ["Define the boundary", "I identify the individual DevSecOps operations an agent needs for its task."],
-      ["Expose the approved checks", "The MCP server runs on Amazon Bedrock AgentCore. Each exposed operation gives the agent a specific way to use the underlying tool."],
-      ["Keep the decision in code", "The agent can choose among the exposed checks. Adding a new capability requires a change to the server."]
     ]
   },
   {
@@ -112,6 +116,47 @@ window.projects = [
       ["Watch the result, not the click", "The extension looks for the site’s correct or incorrect result, so capture doesn’t depend on a save button."],
       ["Merge retakes", "A fingerprint of the normalized question text keeps one record with a history of attempts."],
       ["Keep data in the browser", "Records live in chrome.storage.local. If storage fills up, the oldest daily copies are dropped first to protect the live data. JSON export is the backup."]
+    ]
+  },
+  {
+    title: "LoopPrep",
+    artwork: "loopprep",
+    accent: "#ffc062",
+    skills: { ai: "Practice interviews with an AI voice that runs on the Mac." },
+    category: "Interview practice",
+    summary: "Practice Amazon-style interviews with follow-up questions based on your answer.",
+    tags: ["JavaScript", "Python", "Local AI"],
+    question: "Could I defend that answer if they kept asking?",
+    problem: "I was preparing for AWS interviews. Rehearsing alone was easy. The hard part was the follow-up question I hadn’t planned for.",
+    approach: "LoopPrep has two sides. In Develop, you outline an answer. In Test, you give it from memory and get follow-ups based on what you said. A full loop has four simulated interviewers, and a Solutions Architect track adds technical scenarios.",
+    outcome: "A working prototype I built for my own preparation. It has 166 general questions and an offline version that opens as a single file. Not affiliated with Amazon. Built with AI coding tools, including Codex.",
+    steps: [
+      ["Outline the answer", "Pick a role, a level and a question, then write the situation, task, action and result."],
+      ["Answer from memory", "The outline stays hidden. Follow-ups look for missing evidence, such as a result without a number."],
+      ["Review and retry", "Each saved answer has feedback, and weak topics come back in the daily practice plan."]
+    ]
+  },
+  {
+    title: "Career Studio",
+    artwork: "careerstudio",
+    accent: "#9fd0ee",
+    skills: {},
+    category: "Job search",
+    summary: "Fit a Word résumé to a job posting without inventing experience.",
+    tags: ["Python", "SQLite", "No dependencies"],
+    repo: "https://github.com/melshae2/career-studio",
+    question: "Does my résumé show what this job asks for?",
+    problem: "Every posting asks for something slightly different. Rewriting a résumé by hand is slow, and automatic rewriting can add things that aren’t true.",
+    approach: "Career Studio reads a résumé and a job description, then suggests which bullets to put first. You edit the wording. It warns you when an edit adds a number, a name or a stronger role that the original doesn’t show, and tracks applications and follow-ups.",
+    outcome: "325 automated tests cover résumés, tracking, backups and safety checks. The screens use a fictional résumé and made-up jobs. Built with AI coding tools, including Claude Code.",
+    steps: [
+      ["Choose a role", "Paste a job description or pick a saved one. Roles are ranked by how well they match."],
+      ["Reorder the evidence", "Matching bullets move up. Terms your résumé doesn’t support are listed separately."],
+      ["Download and track", "Save a tailored Word file, set a follow-up date and keep the version you sent."]
+    ],
+    decisions: [
+      ["Suggest, don’t write", "The app changes the order of your bullets. It never makes up new ones."],
+      ["Keep it local", "It runs on your computer only, and the page needs a new secret key each time it starts."]
     ]
   }
 ];
