@@ -104,6 +104,14 @@ function setupExample(key) {
   });
   buttons[0].click();
 }
+const diagrams={
+  aegis:'Aegis architecture: CloudWatch logs are pulled by fixed Logs Insights queries, retried if not indexed, and saved as evidence. Rules make the diagnosis, Claude Sonnet on Bedrock explains it and cites the records, and missing evidence gives “undetermined”.',
+  pipeline:'Pipeline architecture: GitLab CI runs Semgrep, and Syft sends a parts list to Dependency-Track. High and critical findings are blocked, lower ones are reported, and the pipeline stops if a check breaks.'
+};
+function diagram(key) {
+  if (!diagrams[key]) return '';
+  return '<img class="diagram" src="assets/projects/'+key+'-diagram.svg" alt="'+diagrams[key]+'">';
+}
 function studyPath(items) {
   return '<ol class="studyPath">'+items.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>';
 }
@@ -126,7 +134,7 @@ function showStudy(project, index, source) {
     ['Overview', '<h3 class="question">'+project.question+'</h3><p>'+project.problem+'</p><p>'+project.approach+'</p><p class="outcome">'+project.outcome+'</p>'+
       (project.artwork==='hifz'?'<p>Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>.</p>':'')+
       (project.repo?'<p><a href="'+project.repo+'" target="_blank" rel="noopener">'+project.title+' on GitHub</a></p>':'')],
-    ['How it works', studyPath(project.steps)+(project.decisions?'<h3 class="decisions">Engineering decisions</h3>'+studyPath(project.decisions):'')],
+    ['How it works', diagram(project.artwork)+studyPath(project.steps)+(project.decisions?'<h3 class="decisions">Engineering decisions</h3>'+studyPath(project.decisions):'')],
     [{hifz:'Player',certbuddy:'Screens',loopprep:'Screens',careerstudio:'Screens'}[project.artwork]||'Try it',exampleView(project.artwork)]
   ];
   if (project.artwork==='missioncontrol') sections.pop();

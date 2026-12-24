@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 582" width="100%" role="img" aria-labelledby="devsecops-title devsecops-desc">
+  <title id="devsecops-title">DevSecOps Pipeline</title>
+  <desc id="devsecops-desc">Code enters GitLab CI. Semgrep scans the code. Syft creates a CycloneDX software parts list sent to Dependency-Track. High or critical findings block the release while lower ones are only reported. If a check breaks, the pipeline stops. Container images are pinned by SHA.</desc>
+  <defs>
+    <pattern id="d-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e2530"/>
+    </pattern>
+    <marker id="d-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="d-arrow-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#b95d62" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .bg { fill: #0d1117; }
+      .node { fill: #131820; stroke: #2b3441; stroke-width: 1.25; }
+      .title { font: 600 15.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; fill: #eef2f6; letter-spacing: -0.01em; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; fill: #8b95a5; }
+      .mono { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #9aa5b5; letter-spacing: 0.02em; }
+      .mono-key { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #c89b54; letter-spacing: 0.08em; }
+      .mono-dim { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7d8898; }
+      .mono-stop { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #d0787d; letter-spacing: 0.01em; }
+      .wire { fill: none; stroke: #526072; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-stop { fill: none; stroke: #b95d62; stroke-width: 1.25; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; }
+    .title{font-size:16.5px}.sub{font-size:13.5px}.mono,.mono-dim,.mono-stop{font-size:12px}</style>
+  </defs>
+<rect width="360" height="582" rx="14" class="bg"/><rect width="360" height="582" rx="14" fill="url(#d-dots)"/>
+<path d="M180 86V101Q180 106 175 106H97Q92 106 92 111V126" class="wire" marker-end="url(#d-arrow)"/>
+<path d="M180 101Q180 106 185 106H247Q252 106 252 111V126" class="wire" marker-end="url(#d-arrow)"/>
+<path d="M252 192V212" class="wire" marker-end="url(#d-arrow)"/>
+<path d="M92 192V293Q92 298 97 298H175Q180 298 180 303V318" class="wire" marker-end="url(#d-arrow)"/>
+<path d="M252 278V293Q252 298 247 298H180" class="wire"/>
+<path d="M180 384V399Q180 404 175 404H97Q92 404 92 409V424" class="wire" marker-end="url(#d-arrow)"/>
+<path d="M180 399Q180 404 185 404H263Q268 404 268 409V424" class="wire" marker-end="url(#d-arrow)"/>
+<rect x="20" y="24" width="320" height="62" rx="6" class="node"/><text x="36" y="51" class="title">GitLab CI</text><text x="36" y="71" class="sub">code enters</text>
+<rect x="20" y="130" width="144" height="62" rx="6" class="node"/><text x="36" y="157" class="title">Semgrep</text><text x="36" y="177" class="sub">scans the code</text>
+<rect x="180" y="130" width="160" height="62" rx="6" class="node"/><text x="196" y="157" class="title">Syft</text><text x="196" y="177" class="sub">CycloneDX list</text>
+<rect x="180" y="216" width="160" height="62" rx="6" class="node"/><text x="196" y="243" class="title" style="font-size:15px">Dependency-Track</text><text x="196" y="263" class="sub">receives the list</text>
+<rect x="20" y="322" width="320" height="62" rx="6" class="node"/><rect x="20" y="322" width="3" height="62" rx="1.5" fill="#c89b54"/><text x="36" y="349" class="title">Findings</text><text x="36" y="369" class="sub">by severity</text>
+<rect x="20" y="428" width="152" height="62" rx="6" class="node"/><rect x="20" y="428" width="3" height="62" rx="1.5" fill="#c9656a"/><text x="36" y="455" class="title" style="fill:#f0b8bb">Blocked</text><text x="36" y="475" class="sub">high, critical</text>
+<rect x="188" y="428" width="152" height="62" rx="6" class="node"/><rect x="188" y="428" width="3" height="62" rx="1.5" fill="#4f9e76"/><text x="204" y="455" class="title" style="fill:#a7dbbf">Reported</text><text x="204" y="475" class="sub">lower only</text>
+<line x1="20" y1="515" x2="340" y2="515" stroke="#b95d62" stroke-dasharray="3 3"/><text x="20" y="538" class="mono-stop">if a check breaks, pipeline stops</text><text x="20" y="562" class="mono-key">IMAGES</text><text x="76" y="562" class="mono-dim">pinned by SHA</text>
+</svg>

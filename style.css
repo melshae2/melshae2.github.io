@@ -511,3 +511,5 @@ dialog:has(#highlights:not([hidden])){scroll-padding-top:100px}
 .filmed .copy{min-height:0;padding-top:20px}.filmed [role=tabpanel]{max-width:70ch}
 @media(max-width:600px){.project.wide .art{aspect-ratio:16/10}}
 @media print{.art video{display:none}}
+
+.diagram{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 32px;border-radius:14px}
