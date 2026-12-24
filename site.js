@@ -223,6 +223,17 @@ const openFromLink=()=>{
 };
 addEventListener('hashchange',openFromLink);
 openFromLink();
+// Opened from the home page: closing the case study returns there, at the same spot.
+const root=document.documentElement;
+if(!dialog.open) root.classList.remove('from-home');
+if(root.classList.contains('from-home')){
+  const home=new URL('./',location.href).href;
+  dialog.addEventListener('close',()=>{
+    if([home,home+'index.html'].includes(document.referrer.split(/[?#]/)[0])&&history.length>1) history.back();
+    else location.replace('./#work');
+  });
+  addEventListener('pageshow',e=>{if(e.persisted&&!dialog.open)openFromLink()});
+}
 
 const awsCount = document.querySelectorAll('.issuers [data-issuer="AWS"] li').length;
 $('.credential-link').firstChild.textContent=awsCount+'× AWS Certified ';
