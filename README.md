@@ -6,7 +6,7 @@ I build tools for investigating cloud incidents and keeping track of AI agents. 
 
 ## What to try
 
-- **Mission Control** plays a short tour of my dashboard for a team of AI agents.
+- **Mission Control** shows AI usage, a task graph and the command center for my AI coding agents.
 - **Aegis** shows how a failed AWS job is diagnosed from its logs.
 - **Hifz** shows how I practice Quran memorization by repetition. The text in its screenshot is from the [Tanzil Project](https://tanzil.net).
 - **DevSecOps Pipeline** shows how I decide which findings should stop a release.

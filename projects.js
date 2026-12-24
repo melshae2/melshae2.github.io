@@ -6,19 +6,19 @@ window.projects = [
     featuredIn: "ai",
     wide: true,
     skills: {
-      ai: "See what a team of AI agents is doing, and what is waiting for a decision."
+      ai: "Run a team of AI coding agents that plan, write and review code."
     },
-    category: "AI operations",
-    summary: "One screen for a team of AI agents: who is working, what comes next and what needs my approval.",
-    tags: ["Python", "JavaScript", "WebGL"],
-    question: "What are all my agents doing right now?",
-    problem: "I run Claude, Codex and Gemini on two Macs. Their work was spread across chat windows, so I kept losing track of what was running, what was stuck and what was waiting for me.",
-    approach: "Mission Control puts it on one page. A 3D view replays each handoff between agents. Below it, a task graph shows what depends on what, an org chart shows who is working, and a timeline shows how long each run took. Usage bars track how much of each plan is left.",
-    outcome: "I use it every day to run my own agents. The video shows the real dashboard with made-up tasks. Built with AI coding tools, including Claude Code.",
+    category: "Multi-agent coding",
+    summary: "A team of AI agents that plans, writes and reviews code. It ran 114 coding tasks in 11 hours.",
+    tags: ["Python", "SQLite", "WebGL"],
+    question: "Can a team of AI agents build software I can trust?",
+    problem: "One AI agent can write code quickly, but someone still has to plan the work, check it and catch mistakes. With several agents on two Macs, I was doing all of that by hand.",
+    approach: "I designed a system that splits the job. One Claude agent plans the work, other Claude and Gemini agents write the code, and another reviews every change. A live dashboard shows who is working, what is blocked and how much AI usage is left.",
+    outcome: "In one overnight run, it worked through 114 coding tasks in 11 hours. Tests and AI review sent 26 back for fixes, approved 109 and rejected 5. Approved work still waits for me before it is merged. The video uses made-up tasks and ends on the real dashboard. Built with AI coding tools, including Claude Code.",
     steps: [
-      ["Collect the activity", "A small Python server reads each agent’s status on both Macs and turns it into one feed."],
-      ["Show the handoffs", "The 3D view plays back who sent work to whom. The task graph marks the longest chain, so I can see what is holding up the rest."],
-      ["Ask for a decision", "Anything that needs me is marked in yellow. Agents wait for my approval before they publish."]
+      ["Plan the work", "One agent breaks a goal into small tasks, with clear checks for each one."],
+      ["Write and test", "Each task gets its own copy of the code, so agents can’t overwrite each other. Automated tests run on every change."],
+      ["Review and decide", "Another agent reviews the change and sends it back if something is wrong. I make the final call before anything is merged."]
     ],
     decisions: [
       ["Keep it on my own machine", "The page is served only on the local computer, and the server sends a fixed list of files."],

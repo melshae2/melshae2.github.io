@@ -116,7 +116,7 @@ function studyPath(items) {
   return '<ol class="studyPath">'+items.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>';
 }
 function workPreview(key) {
-  if(key==='missioncontrol') return '<video muted loop playsinline preload="none" poster="assets/projects/missioncontrol-card.webp" src="assets/projects/missioncontrol-card.mp4" aria-hidden="true" tabindex="-1"></video>';
+  if(key==='missioncontrol') return '<video muted loop playsinline preload="none" poster="assets/projects/missioncontrol-demo.jpg" src="assets/projects/missioncontrol-demo.mp4" aria-hidden="true" tabindex="-1"></video>';
   if(key==='loopprep') return '<span class="window"><img loading="lazy" src="assets/projects/loopprep-test.webp" alt=""></span>';
   if(key==='careerstudio') return '<span class="window light"><img loading="lazy" src="assets/projects/careerstudio-role.webp" alt=""></span>';
   if(key==='certbuddy') return '<span class="practice certbuddy"><span><img class="dog" loading="lazy" src="assets/projects/certbuddy-dog.webp" alt="">Cert Buddy<small>Chrome extension</small></span><img loading="lazy" src="assets/projects/certbuddy-popup.webp" alt=""></span>';
@@ -142,7 +142,7 @@ function showStudy(project, index, source) {
   const panels=sections.map(([,content],i)=>'<section id="studyPanel'+i+'" role="tabpanel" aria-labelledby="studyTab'+i+'" tabindex="0"'+(i?' hidden':'')+'>'+content+'</section>').join('');
   study.style.setProperty('--project-accent', project.accent);
   const demo={
-    missioncontrol:{width:1440,height:900,file:'missioncontrol',poster:'missioncontrol-poster.webp',label:'A half-minute tour of Mission Control with no sound',note:'Half-minute tour, no sound. Made-up tasks.'},
+    missioncontrol:{width:1440,height:810,file:'missioncontrol-demo',poster:'missioncontrol-demo.jpg',label:'A 13-second demo of Mission Control with no sound',note:'13-second demo, no sound. Made-up tasks.'},
     certbuddy:{width:1280,height:720,file:'certbuddy-demo',poster:'certbuddy-demo-poster.jpg',label:'An 18-second demo of Cert Buddy with no sound',note:'18-second demo, no sound. Made-up data.'}
   }[project.artwork];
   const film=demo?'<figure class="film"><video controls muted playsinline preload="none" width="'+demo.width+'" height="'+demo.height+'" poster="assets/projects/'+demo.poster+'" src="assets/projects/'+demo.file+'.mp4" aria-label="'+demo.label+'"></video></figure>':'';
