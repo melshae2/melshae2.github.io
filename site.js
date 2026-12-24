@@ -141,9 +141,13 @@ function showStudy(project, index, source) {
   const tablist=sections.map(([name],i)=>'<button role="tab" id="studyTab'+i+'" aria-selected="'+(!i)+'" aria-controls="studyPanel'+i+'" tabindex="'+(i?-1:0)+'">'+name+'</button>').join('');
   const panels=sections.map(([,content],i)=>'<section id="studyPanel'+i+'" role="tabpanel" aria-labelledby="studyTab'+i+'" tabindex="0"'+(i?' hidden':'')+'>'+content+'</section>').join('');
   study.style.setProperty('--project-accent', project.accent);
-  const film=project.artwork==='missioncontrol'?'<figure class="film"><video controls muted playsinline preload="none" width="1440" height="900" poster="assets/projects/missioncontrol-poster.webp" src="assets/projects/missioncontrol.mp4" aria-label="A half-minute tour of Mission Control with no sound"></video></figure>':'';
+  const demo={
+    missioncontrol:{width:1440,height:900,file:'missioncontrol',poster:'missioncontrol-poster.webp',label:'A half-minute tour of Mission Control with no sound',note:'Half-minute tour, no sound. Made-up tasks.'},
+    certbuddy:{width:1280,height:720,file:'certbuddy-demo',poster:'certbuddy-demo-poster.jpg',label:'An 18-second demo of Cert Buddy with no sound',note:'18-second demo, no sound. Made-up data.'}
+  }[project.artwork];
+  const film=demo?'<figure class="film"><video controls muted playsinline preload="none" width="'+demo.width+'" height="'+demo.height+'" poster="assets/projects/'+demo.poster+'" src="assets/projects/'+demo.file+'.mp4" aria-label="'+demo.label+'"></video></figure>':'';
   study.classList.toggle('filmed',Boolean(film));
-  study.innerHTML='<div class="cover">'+(film||projectArt(index))+'<div class="caption"><span>'+project.category+'</span><h2 id="title">'+project.title+'</h2>'+projectTags(project)+(film?'<small>Half-minute tour, no sound. Made-up tasks.</small>':'')+'</div></div>'+
+  study.innerHTML='<div class="cover">'+(film||projectArt(index))+'<div class="caption"><span>'+project.category+'</span><h2 id="title">'+project.title+'</h2>'+projectTags(project)+(demo?'<small>'+demo.note+'</small>':'')+'</div></div>'+
     '<div class="copy"><div class="studyTabs" role="tablist" aria-label="Case study view">'+tablist+'</div>'+panels+'</div>';
   setupExample(project.artwork);
   const tabs=[...study.querySelectorAll('[role=tab]')];
