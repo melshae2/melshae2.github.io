@@ -243,3 +243,5 @@ header.solid{background:#080c13dd;backdrop-filter:blur(16px);box-shadow:0 1px #f
  .jarvis{margin:0 0 18px}
  .answer,.mic-choice{font-size:14px}
 }
+/* Career Studio side art: keep the job titles in view */
+img[src$="careerstudio.jpg"]{object-position:18% 0!important}
