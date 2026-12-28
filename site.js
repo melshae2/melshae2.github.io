@@ -100,7 +100,7 @@ const phoneViews = [
 function phoneDemo(){
   return '<div class="phoneDemo"><div><div class="choices" role="group" aria-label="Sample scenario">'+
     phoneViews.map(view=>'<button type="button" aria-pressed="false">'+view.title+'</button>').join('')+
-    '</div><section aria-live="polite"><h3 class="question"></h3><p></p><dl></dl></section><p class="sample">JARVIS mobile · Sample data</p></div><img loading="lazy" alt=""></div>';
+    '</div><section aria-live="polite"><h3 class="question"></h3><p></p><dl></dl></section><p class="sample">Baseera mobile · Sample data</p></div><img loading="lazy" alt=""></div>';
 }
 function setupPhoneDemo(){
   const panel=study.querySelector('.phoneDemo');
@@ -186,13 +186,13 @@ function showStudy(project, index, source) {
     [{hifz:'Player',certbuddy:'Screens',loopprep:'Screens',careerstudio:'Screens'}[project.artwork]||'Try it',exampleView(project.artwork)]
   ];
   if (project.artwork==='missioncontrol') {
-    sections[0][1]+='<p class="missionLinks"><a href="index.html#orchestration">Watch walkthrough</a><a href="mailto:mmelshaer@icloud.com?subject=Mission%20Control">Discuss a workflow</a></p>';
+    sections[0][1]+='<p class="missionLinks"><a href="index.html#orchestration">Watch animated demo</a><a href="mailto:mmelshaer@icloud.com?subject=Mission%20Control">Discuss a workflow</a></p>';
   }
   const tablist=sections.map(([name],i)=>'<button role="tab" id="studyTab'+i+'" aria-selected="'+(!i)+'" aria-controls="studyPanel'+i+'" tabindex="'+(i?-1:0)+'">'+name+'</button>').join('');
   const panels=sections.map(([,content],i)=>'<section id="studyPanel'+i+'" role="tabpanel" aria-labelledby="studyTab'+i+'" tabindex="0"'+(i?' hidden':'')+'>'+content+'</section>').join('');
   study.style.setProperty('--project-accent', project.accent);
   const demo={
-    missioncontrol:{width:1600,height:900,file:'orchestration-wide',poster:'orchestration-wide.webp',label:'JARVIS desktop, dashboard and phone walkthrough',note:'18-second walkthrough · Sample data'},
+    missioncontrol:{width:1600,height:900,file:'orchestration-wide',poster:'orchestration-wide.webp',label:'Baseera desktop, dashboard and phone walkthrough',note:'18-second walkthrough · Original JARVIS interface · Sample data'},
     certbuddy:{width:1280,height:720,file:'certbuddy-demo',poster:'certbuddy-demo-poster.jpg',label:'An 18-second demo of Cert Buddy with no sound',note:'18-second demo, no sound. Made-up data.'}
   }[project.artwork];
   if(project.artwork==='missioncontrol' && matchMedia('(max-width:800px)').matches)

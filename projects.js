@@ -1,6 +1,6 @@
 window.projects = [
   {
-    title: "Mission Control",
+    title: "Baseera",
     artwork: "missioncontrol",
     accent: "#ffc27a",
     featuredIn: "ai",
@@ -9,11 +9,11 @@ window.projects = [
       ai: "Coordinate workers and review blocked tasks.",
       cyber: "Hold jobs when permissions are missing and check results before retrying."
     },
-    category: "AI orchestration",
+    category: "AI orchestration workshop",
     summary: "Manage AI agents from desktop to phone.",
     tags: ["Python", "SQLite", "WebGL"],
     question: "What needs my attention?",
-    problem: "I built JARVIS to manage coding agents across two Macs.",
+    problem: "Baseera means “insight” in Arabic (بصيرة). I built it because I kept switching between chats to find out which jobs needed me. Mission Control brings work from two Macs into one view.",
     approach: "I use the desktop wall to follow assignments, the task map to trace dependencies and my phone to check blocked work and usage limits.",
     outcome: "In a local test, four workers tried to claim the same job. Only one got it. Another test confirmed that a permission issue left unrelated work free to continue.",
     steps: [
