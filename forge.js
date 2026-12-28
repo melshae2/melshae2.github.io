@@ -281,7 +281,7 @@
     canvas.setAttribute('role',enabled?'button':'img');
     if(enabled){
       canvas.tabIndex=0;shapes();
-      if(!reply.textContent)reply.textContent='Drag to rotate. Tap to change shape. Ask me about Aegis, Mission Control or Hifz.';
+      if(!reply.textContent)reply.textContent='Drag to rotate. Tap to change shape. Ask me about LoopPrep, Mission Control or Hifz.';
     }else canvas.removeAttribute('tabindex');
   }
   document.addEventListener('keydown',e=>{

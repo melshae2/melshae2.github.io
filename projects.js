@@ -6,24 +6,25 @@ window.projects = [
     featuredIn: "ai",
     wide: true,
     skills: {
-      ai: "Run a team of AI coding agents that plan, write and review code."
+      ai: "Coordinate workers and review blocked tasks.",
+      cyber: "Hold jobs when permissions are missing and check results before retrying."
     },
-    category: "Multi-agent coding",
-    summary: "A team of AI agents that plans, writes and reviews code. It ran 114 coding tasks in 11 hours.",
+    category: "AI orchestration",
+    summary: "Manage AI agents from desktop to phone.",
     tags: ["Python", "SQLite", "WebGL"],
-    question: "Can a team of AI agents build software I can trust?",
-    problem: "One AI agent can write code quickly, but someone still has to plan the work, check it and catch mistakes. With several agents on two Macs, I was doing all of that by hand.",
-    approach: "I designed a system that splits the job. One Claude agent plans the work, other Claude and Gemini agents write the code, and another reviews every change. A live dashboard shows who is working, what is blocked and how much AI usage is left.",
-    outcome: "In one overnight run, it worked through 114 coding tasks in 11 hours. Tests and AI review sent 26 back for fixes, approved 109 and rejected 5. Approved work still waits for me before it is merged. The video uses made-up tasks and ends on the real dashboard. Built with AI coding tools, including Claude Code.",
+    question: "What needs my attention?",
+    problem: "I built JARVIS to manage coding agents across two Macs.",
+    approach: "I use the desktop wall to follow assignments, the task map to trace dependencies and my phone to check blocked work and usage limits.",
+    outcome: "In a local test, four workers tried to claim the same job. Only one got it. Another test confirmed that a permission issue left unrelated work free to continue.",
     steps: [
-      ["Plan the work", "One agent breaks a goal into small tasks, with clear checks for each one."],
-      ["Write and test", "Each task gets its own copy of the code, so agents can’t overwrite each other. Automated tests run on every change."],
-      ["Review and decide", "Another agent reviews the change and sends it back if something is wrong. I make the final call before anything is merged."]
+      ["Assign", "One worker claims each ready job."],
+      ["Inspect", "The task map shows which jobs depend on a blocked step."],
+      ["Decide", "I check the result before retrying interrupted work."]
     ],
     decisions: [
-      ["Keep it on my own machine", "The page is served only on the local computer, and the server sends a fixed list of files."],
-      ["Say when data is old", "Each panel shows when it was last updated. If a reading stops, the page says so instead of showing the old number as current."],
-      ["Watch, don’t control", "The dashboard shows the work. Starting, approving and publishing happen elsewhere, so a stray click can’t set an agent off."]
+      ["Check before retrying", "After an interruption, I check for an existing result before running the job again. That keeps a restart from silently repeating work."],
+      ["Keep usage readings current", "I tested what happens when an older reading arrives late. The mobile view kept the newer 12% reading and ignored the outdated 48%."],
+      ["Keep control separate", "My desktop dashboard is read-only. The private phone app lets me inspect a blocked job before I choose to retry it."]
     ]
   },
   {
@@ -129,7 +130,7 @@ window.projects = [
     question: "Could I defend that answer if they kept asking?",
     problem: "I was preparing for AWS interviews. Rehearsing alone was easy. The hard part was the follow-up question I hadn’t planned for.",
     approach: "LoopPrep has two sides. In Develop, you outline an answer. In Test, you give it from memory and get follow-ups based on what you said. A full loop has four simulated interviewers, and a Solutions Architect track adds technical scenarios.",
-    outcome: "A working prototype I built for my own preparation. It has 166 general questions and an offline version that opens as a single file. Not affiliated with Amazon. Built with AI coding tools, including Codex.",
+    outcome: "The current JARVIS build lets me rehearse one part of a STAR story at a time. Local transcription is optional on supported devices. Independent project.",
     steps: [
       ["Outline the answer", "Pick a role, a level and a question, then write the situation, task, action and result."],
       ["Answer from memory", "The outline stays hidden. Follow-ups look for missing evidence, such as a result without a number."],
@@ -148,7 +149,7 @@ window.projects = [
     question: "Does my résumé show what this job asks for?",
     problem: "Every posting asks for something slightly different. Rewriting a résumé by hand is slow, and automatic rewriting can add things that aren’t true.",
     approach: "Career Studio reads a résumé and a job description, then suggests which bullets to put first. You edit the wording. It warns you when an edit adds a number, a name or a stronger role that the original doesn’t show, and tracks applications and follow-ups.",
-    outcome: "325 automated tests cover résumés, tracking, backups and safety checks. The screens use a fictional résumé and made-up jobs. Built with AI coding tools, including Claude Code.",
+    outcome: "The screenshots show my Emerald interface preview using fictional jobs and a sample résumé. The public repository contains the earlier interface.",
     steps: [
       ["Choose a role", "Paste a job description or pick a saved one. Roles are ranked by how well they match."],
       ["Reorder the evidence", "Matching bullets move up. Terms your résumé doesn’t support are listed separately."],
@@ -160,3 +161,6 @@ window.projects = [
     ]
   }
 ];
+
+// Retain the archived case studies and their source assets outside the public gallery.
+window.projects = window.projects.filter(p => !['aegis','pipeline'].includes(p.artwork));

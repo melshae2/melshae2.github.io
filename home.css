@@ -19,3 +19,51 @@ main{margin-top:-232px;display:grid;grid-template-columns:repeat(12,1fr);gap:56p
 footer{display:flex;flex-wrap:wrap;gap:0 28px;padding:88px 0 40px;color:#d3d3d9}
 @media(max-width:800px){.w{width:calc(100% - 36px)}.hero{padding-bottom:210px}header{height:80px}h1{padding-top:56px}.role{font-size:17px;margin-top:14px}
 main{margin-top:-150px;gap:36px;grid-template-columns:1fr}main .t{grid-column:1/-1}.small .art{aspect-ratio:1;flex:none}.t p{padding-top:10px}.hifz{grid-row:auto}.hifz .art img{width:62%}nav{gap:20px}footer{padding-top:56px}}
+
+/* The two layouts use separately composed MP4s. */
+.showcase{display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:center;border-block:1px solid #ffffff24;padding:46px 0 28px}
+.showcase h2{font:400 clamp(40px,4.6vw,70px)/1.12 Marcellus,serif;letter-spacing:-.035em;margin:0 0 32px}
+.showcase button{cursor:pointer;background:none;color:inherit;font:inherit;border:0;padding:0;min-height:44px}
+.chapters{display:grid}
+.chapters button{border-top:1px solid #ffffff24;min-height:55px;text-align:left;color:#b4b9c6;font-size:18px}
+.chapters span{font-size:13px;font-variant-numeric:tabular-nums;display:inline-block;width:42px}
+.chapters button[aria-current],.showcase button:hover{color:#edc98d}
+.reel{min-width:0}
+.reel video{border-radius:16px;aspect-ratio:16/9;object-fit:contain;height:auto;background:#0b111e;cursor:pointer}
+.reel video:fullscreen{border-radius:0;height:100%;background:black}
+.transport{display:flex;align-items:center;color:#c9cfd9;gap:10px;margin:4px -8px 0}
+.transport button{width:44px;display:grid;place-items:center;flex:none}
+.transport svg{width:18px;height:18px}.toggle svg{fill:currentColor}
+.transport input{accent-color:#edc98d;margin:0;min-width:0;flex:1;cursor:pointer;height:36px;background:none}
+.transport time{font-size:14px;font-variant-numeric:tabular-nums}
+.film-error a{text-decoration:underline}
+.sr-film{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+@media(max-width:1000px) and (min-width:801px){.showcase{grid-template-columns:33% 1fr;gap:3%}.showcase h2{font-size:36px;margin-bottom:16px}.chapters button{min-height:44px}}
+@media(max-width:800px){
+  .showcase{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:29px 0 18px}
+  .showcase h2{font-size:clamp(27px,8vw,40px);margin:0 0 8px}
+  .reel video{aspect-ratio:1}
+  .chapters{display:flex;justify-content:space-between;margin-bottom:9px}
+  .chapters button{border:0;font-size:clamp(14px,4vw,17px);min-height:44px}
+  .chapters button[aria-current]{box-shadow:inset 0 -2px #edc98d}
+  .chapters span{display:none}
+}
+
+/* The walkthrough leads the project grid. */
+.showcase{border-top:0;padding-top:0}
+.studyLink{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;color:#edc98d}
+main .hifz{grid-row:auto}
+.hifz .art{flex:none;aspect-ratio:16/9}
+.hifz .art img{position:absolute;height:auto;top:5%;width:43%;left:50%;transform:translateX(-50%);border-radius:16px}
+.transport time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.transport input{appearance:none;height:44px;min-width:44px}
+.transport input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:#475264}
+.transport input::-webkit-slider-thumb{appearance:none;border-radius:50%;height:13px;width:13px;margin-top:-5px;background:#edc98d}
+@media(max-width:800px){
+ .film-intro{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:6px}
+ .showcase h2{font-size:clamp(23px,7.2vw,38px)}
+ .chapters{grid-column:1/-1;grid-row:2}
+ .studyLink{grid-column:2;grid-row:1;font-size:13px;margin:0}
+ .transport{gap:5px}
+ .reel video{object-fit:contain}
+}

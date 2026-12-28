@@ -29,18 +29,18 @@
       example:'At Ansuzs, I designed the network that connected an application’s servers, storage and monitoring tools.'
     },
     scs: {
-      date:'Jan 2025', tone:'#8454e0', project:'Aegis',
+      date:'Jan 2025', tone:'#8454e0',
       exam:['security-specialty',65,170],
       context:'AWS designed this exam for people with 5 years in IT security and 2+ years protecting systems on AWS.',
       value:'How much access does an AI agent need?',
-      example:'I built Aegis to read AWS logs with least-privilege access, defined in Terraform.'
+      example:'I use narrowly scoped permissions when giving a worker access to a tool.'
     },
     saa: {
-      date:'Dec 2024', tone:'#4088ed', project:'Aegis',
+      date:'Dec 2024', tone:'#4088ed',
       exam:['solutions-architect-associate',65,130],
       context:'AWS recommends at least a year of hands-on experience designing cloud systems for this exam.',
       value:'From a failed job to the right logs',
-      example:'In Aegis, fixed CloudWatch queries collect the evidence an engineer needs to diagnose a failed job.'
+      example:'I use CloudWatch logs to trace a failure back to the step that caused it.'
     },
     clf: {
       date:'Nov 2024', tone:'#6a7690', role:['Concept Plus','#cost'],
@@ -50,11 +50,11 @@
       example:'When a bill jumps, the first step is to separate the cost of running servers from storing files and moving data.'
     },
     aif: {
-      date:'Mar 2026', tone:'#8092ac', project:'Aegis',
+      date:'Mar 2026', tone:'#8092ac',
       exam:['ai-practitioner',65,90],
       context:'This introductory exam covers practical uses of AI, its limits and how to use it responsibly.',
       value:'Can an engineer check the AI’s work?',
-      example:'Aegis saves the log records behind each diagnosis so an engineer can check the finding.'
+      example:'I keep the evidence behind a finding so another engineer can check it.'
     },
     azure: {
       date:'Jun 2026', tone:'#449adc', topic:'AZ-900',
@@ -65,7 +65,7 @@
     },
     plus: {
       tone:'#ba363c', topic:'Cybersecurity',
-      project:'DevSecOps Pipeline',
+
       url:'https://www.credly.com/org/comptia/badge/comptia-security-ce-certification',
       context:'CompTIA tests core security skills that apply across cloud providers, devices and networks.',
       value:'Stop risky code before release',

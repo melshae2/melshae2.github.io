@@ -80,10 +80,57 @@ const examples = {
 };
 const shot=(file,alt,caption)=>'<figure><img loading="lazy" width="1440" height="810" src="assets/projects/'+file+'.webp" alt="'+alt+'"><figcaption>'+caption+'</figcaption></figure>';
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Real phone views with synthetic records. No connection to the dispatcher.
+const phoneViews = [
+  {
+    title:'Blocked job', image:'queue', width:820, height:1730,
+    readings:[['Verify rollback','Blocked'],['Test results','Running'],['Release notes','Running']],
+    alt:'Agent tasks with one blocked rollback check and three running jobs.',
+    heading:'Eight jobs. One needs attention.',
+    detail:'I can filter to “Needs you” to find the blocked rollback check while three other jobs keep running.'
+  },
+  {
+    title:'Usage limits', image:'limits', width:820, height:1730,
+    readings:[['Claude','12% left · 5 hours'],['Codex','64% left · 5 hours'],['Gemini','78% left · week']],
+    alt:'Claude has 12% left in its five-hour window and 53% for the week. Codex has 64% left in five hours and Gemini has 78% left this week.',
+    heading:'Which limit matters first?',
+    detail:'Claude has 53% left for the week and 12% in the five-hour window. I can hold a lower-priority job until that window resets.'
+  }
+];
+function phoneDemo(){
+  return '<div class="phoneDemo"><div><div class="choices" role="group" aria-label="Sample scenario">'+
+    phoneViews.map(view=>'<button type="button" aria-pressed="false">'+view.title+'</button>').join('')+
+    '</div><section aria-live="polite"><h3 class="question"></h3><p></p><dl></dl></section><p class="sample">JARVIS mobile · Sample data</p></div><img loading="lazy" alt=""></div>';
+}
+function setupPhoneDemo(){
+  const panel=study.querySelector('.phoneDemo');
+  const buttons=panel.querySelectorAll('button');
+  const screen=panel.querySelector('img');
+  buttons.forEach((button,i)=>{
+    button.onclick=()=>{
+      const view=phoneViews[i];
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      panel.querySelector('h3').textContent=view.heading;
+      panel.querySelector('section p').textContent=view.detail;
+      panel.querySelector('dl').replaceChildren(...view.readings.flatMap(([item,status])=>{
+        const name=document.createElement('dt'), value=document.createElement('dd');
+        name.textContent=item;
+        value.textContent=status;
+        return [name,value];
+      }));
+      screen.alt=view.alt;
+      screen.width=view.width;
+      screen.height=view.height;
+      screen.src='assets/projects/jarvis-'+view.image+'.webp';
+    };
+  });
+  buttons[0].click();
+}
 function exampleView(key) {
+  if(key==='missioncontrol') return phoneDemo();
   const demo=examples[key];
-  if (key==='loopprep') return '<div class="screens">'+shot('loopprep-test','LoopPrep’s Test screen with an interview question, a choice of single question, mock interview or full loop, and a weekly practice record','Pick one question, a mock interview or a full loop.')+'</div>';
-  if (key==='careerstudio') return '<div class="screens">'+shot('careerstudio-ranked','Career Studio’s ranked list of made-up jobs beside the application form','1. Pick from a ranked list of roles.')+shot('careerstudio-resume','Career Studio’s résumé step, with editable bullets and the terms the résumé supports','2. Review each suggested change before you download it.')+'<p>Shown with a fictional résumé and made-up jobs.</p></div>';
+  if (key==='loopprep') return '<div class="screens">'+shot('loopprep-coach','LoopPrep’s speaking timer, STAR practice prompt and optional transcript','Rehearse one part of a STAR answer.')+'</div>';
+  if (key==='careerstudio') return '<div class="screens">'+shot('careerstudio-emerald','Career Studio’s ranked list of made-up jobs beside the application form','1. Pick from a ranked list of roles.')+shot('careerstudio-edits','Career Studio’s résumé step, with editable bullets and the terms the résumé supports','2. Review each suggested change before you download it.')+'<p>Shown with a fictional résumé and made-up jobs.</p></div>';
   if (key==='certbuddy') return '<div class="screens"><figure><img loading="lazy" width="960" height="900" src="assets/projects/certbuddy-capture.webp" alt="A practice question marked incorrect, with Cert Buddy’s “captured” label in the corner"><figcaption>1. Miss a question and Cert Buddy saves it.</figcaption></figure><figure><img loading="lazy" width="567" height="792" src="assets/projects/certbuddy-panel.webp" alt="Cert Buddy’s panel, with topics and a box for why it was missed"><figcaption>2. Open the panel to note why you missed it.</figcaption></figure><figure><img loading="lazy" width="800" height="1260" src="assets/projects/certbuddy-popup.webp" alt="Cert Buddy popup with five misses grouped into four topics, and study notes underneath"><figcaption>3. The popup groups your misses by topic.</figcaption></figure><p>Shown on a demo page with made-up questions.</p></div>';
   if (!demo) return '<figure class="player"><img src="assets/projects/player.webp" alt="Hifz web player with surah and ayah menus, the verse, playback buttons and repeat settings"><figcaption>Hifz web player<br>Quran text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a></figcaption></figure>';
   return '<div class="example"><h3>'+demo.heading+'</h3><p>'+demo.prompt+'</p><div>'+
@@ -91,6 +138,7 @@ function exampleView(key) {
     '</div><section aria-live="polite"><strong></strong><p></p></section><small>Simulation with sample data</small></div>';
 }
 function setupExample(key) {
+  if(key==='missioncontrol') return setupPhoneDemo();
   const demo=examples[key];
   if (!demo) return;
   const buttons=study.querySelectorAll('.example button');
@@ -116,9 +164,9 @@ function studyPath(items) {
   return '<ol class="studyPath">'+items.map(([name,text])=>'<li><h3>'+name+'</h3><p>'+text+'</p></li>').join('')+'</ol>';
 }
 function workPreview(key) {
-  if(key==='missioncontrol') return '<video muted loop playsinline preload="none" poster="assets/projects/missioncontrol-demo.jpg" src="assets/projects/missioncontrol-demo.mp4" aria-hidden="true" tabindex="-1"></video>';
-  if(key==='loopprep') return '<span class="window"><img loading="lazy" src="assets/projects/loopprep-test.webp" alt=""></span>';
-  if(key==='careerstudio') return '<span class="window light"><img loading="lazy" src="assets/projects/careerstudio-ranked.webp" alt=""></span>';
+  if(key==='missioncontrol') return '<video muted loop playsinline preload="none" poster="assets/projects/orchestration-wide.webp" src="assets/projects/orchestration-wide.mp4" aria-hidden="true" tabindex="-1"></video>';
+  if(key==='loopprep') return '<span class="window"><img loading="lazy" src="assets/projects/loopprep-coach.webp" alt=""></span>';
+  if(key==='careerstudio') return '<span class="window light"><img loading="lazy" src="assets/projects/careerstudio-emerald.webp" alt=""></span>';
   if(key==='certbuddy') return '<span class="practice certbuddy"><span><img class="dog" loading="lazy" src="assets/projects/certbuddy-dog.webp" alt="">Cert Buddy<small>Chrome extension</small></span><img loading="lazy" src="assets/projects/certbuddy-popup.webp" alt=""></span>';
   if(key==='hifz') return '<span class="practice"><span>Hifz<small>Web player</small></span><img loading="lazy" src="assets/projects/player.webp" alt=""></span>';
   const [title,subtitle]={
@@ -137,14 +185,18 @@ function showStudy(project, index, source) {
     ['How it works', diagram(project.artwork)+studyPath(project.steps)+(project.decisions?'<h3 class="decisions">Engineering decisions</h3>'+studyPath(project.decisions):'')],
     [{hifz:'Player',certbuddy:'Screens',loopprep:'Screens',careerstudio:'Screens'}[project.artwork]||'Try it',exampleView(project.artwork)]
   ];
-  if (project.artwork==='missioncontrol') sections.pop();
+  if (project.artwork==='missioncontrol') {
+    sections[0][1]+='<p class="missionLinks"><a href="index.html#orchestration">Watch walkthrough</a><a href="mailto:mmelshaer@icloud.com?subject=Mission%20Control">Discuss a workflow</a></p>';
+  }
   const tablist=sections.map(([name],i)=>'<button role="tab" id="studyTab'+i+'" aria-selected="'+(!i)+'" aria-controls="studyPanel'+i+'" tabindex="'+(i?-1:0)+'">'+name+'</button>').join('');
   const panels=sections.map(([,content],i)=>'<section id="studyPanel'+i+'" role="tabpanel" aria-labelledby="studyTab'+i+'" tabindex="0"'+(i?' hidden':'')+'>'+content+'</section>').join('');
   study.style.setProperty('--project-accent', project.accent);
   const demo={
-    missioncontrol:{width:1440,height:810,file:'missioncontrol-demo',poster:'missioncontrol-demo.jpg',label:'A 13-second demo of Mission Control with no sound',note:'13-second demo, no sound. Made-up tasks.'},
+    missioncontrol:{width:1600,height:900,file:'orchestration-wide',poster:'orchestration-wide.webp',label:'JARVIS desktop, dashboard and phone walkthrough',note:'18-second walkthrough · Sample data'},
     certbuddy:{width:1280,height:720,file:'certbuddy-demo',poster:'certbuddy-demo-poster.jpg',label:'An 18-second demo of Cert Buddy with no sound',note:'18-second demo, no sound. Made-up data.'}
   }[project.artwork];
+  if(project.artwork==='missioncontrol' && matchMedia('(max-width:800px)').matches)
+    Object.assign(demo,{file:'orchestration-mobile',poster:'orchestration-mobile.webp',width:1080,height:1080});
   const film=demo?'<figure class="film"><video controls muted playsinline preload="none" width="'+demo.width+'" height="'+demo.height+'" poster="assets/projects/'+demo.poster+'" src="assets/projects/'+demo.file+'.mp4" aria-label="'+demo.label+'"></video></figure>':'';
   study.classList.toggle('filmed',Boolean(film));
   study.innerHTML='<div class="cover">'+(film||projectArt(index))+'<div class="caption"><span>'+project.category+'</span><h2 id="title">'+project.title+'</h2>'+projectTags(project)+(demo?'<small>'+demo.note+'</small>':'')+'</div></div>'+
@@ -218,8 +270,19 @@ filters.forEach(filter=>filter.onclick=()=>{
 
 // Links from the home page open a case study directly.
 const openFromLink=()=>{
-  const index=window.projects.findIndex(p=>location.hash==='#project-'+p.artwork);
-  if(index>=0){$('#work').scrollIntoView({behavior:'instant'});showStudy(window.projects[index],index)}
+  const mobileDemo=location.hash==='#missioncontrol-demo';
+  const target=mobileDemo?'#project-missioncontrol':location.hash;
+  const index=window.projects.findIndex(p=>target==='#project-'+p.artwork);
+  if(index<0)return;
+  $('#work').scrollIntoView({behavior:'instant'});
+  showStudy(window.projects[index],index);
+  if(mobileDemo){
+    study.querySelector('video')?.pause();
+    const tab=$('#studyTab2');
+    tab.click();
+    const top=study.querySelector('.caption').getBoundingClientRect().top;
+    dialog.scrollTop+=top-dialog.getBoundingClientRect().top-1;
+  }
 };
 addEventListener('hashchange',openFromLink);
 openFromLink();
@@ -230,7 +293,7 @@ if(root.classList.contains('from-home')){
   const home=new URL('./',location.href).href;
   dialog.addEventListener('close',()=>{
     if([home,home+'index.html'].includes(document.referrer.split(/[?#]/)[0])&&history.length>1) history.back();
-    else location.replace('./#work');
+    else location.replace(location.protocol==='file:'?'./index.html#work':'./#work');
   });
   addEventListener('pageshow',e=>{if(e.persisted&&!dialog.open)openFromLink()});
 }

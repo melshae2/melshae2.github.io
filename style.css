@@ -513,3 +513,23 @@ dialog:has(#highlights:not([hidden])){scroll-padding-top:100px}
 @media print{.art video{display:none}}
 
 .diagram{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 32px;border-radius:14px}
+
+/* Mission Control case study */
+.missionLinks,.phoneDemo .choices{display:flex;gap:10px 22px;flex-wrap:wrap}
+.missionLinks a{color:var(--project-accent);text-decoration:underline;text-underline-offset:4px;padding:9px 0}
+.filmed [role=tabpanel]:has(.phoneDemo){max-width:none}
+.phoneDemo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px;align-items:start}
+.phoneDemo img{width:100%;height:auto;max-width:390px;border-radius:16px;justify-self:center}
+.phoneDemo .choices{gap:5px;background:#070b12;border-radius:11px;padding:4px;margin-bottom:24px;width:fit-content}
+.phoneDemo button{font-size:14px;min-height:44px;padding:0 14px;border-radius:8px}
+.phoneDemo button[aria-pressed=true]{background:#243142;color:var(--paper)}
+.phoneDemo .sample{font-size:14px;color:var(--project-accent);margin-top:20px}
+@media(max-width:780px){.phoneDemo{grid-template-columns:1fr;gap:12px}}
+@media(max-width:390px){.phoneDemo button{padding:0 9px;font-size:13px}.studyTabs{gap:12px}}
+.phoneDemo dl{display:grid;grid-template-columns:1fr auto;margin:20px 0 0;font-size:15px}
+.phoneDemo dt,.phoneDemo dd{padding:9px 0;border-top:1px solid var(--rule);margin:0}
+.phoneDemo dd{color:#95e0d4;text-align:right;font-variant-numeric:tabular-nums}
+.phoneDemo dd:first-of-type{color:var(--project-accent)}
+#study:has(.phoneDemo) .studyTabs button{min-width:44px}
+@media(max-width:890px){.phoneDemo dl{display:none}}
+@media(max-width:400px){#study:has(.phoneDemo) .caption h2{font-size:26px}}
