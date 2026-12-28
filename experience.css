@@ -1,0 +1,65 @@
+#experience.career{padding-block:clamp(72px,7.2vw,112px);position:relative}
+/* Use one reading column per role so the date, employer and story stay together. */
+.career-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:44px}
+.career-header h2{margin:0}
+.career-header p{color:var(--gold);font-size:16px}
+.timeline{list-style:none;padding:0;margin:0;--icon:62px;--gap:26px;--line:calc(var(--icon)/2)}
+.timeline li{position:relative;display:grid;align-items:start;grid-template-columns:var(--icon) 1fr auto;column-gap:var(--gap);padding:24px 0 28px}
+.timeline li:before{content:"";position:absolute;top:0;right:0;left:calc(var(--icon) + var(--gap));height:1px;background:linear-gradient(90deg,#f8dda636,#ffffff13)}
+.timeline li:first-child:before{left:0}
+.timeline li:after{content:"";position:absolute;left:var(--line);top:calc(30px + var(--icon));height:calc(100% - var(--icon) - 12px);width:1px;transform-origin:top;background:linear-gradient(#e5ba7a,#574633)}
+.timeline li:last-child:after{display:none}
+.timeline li:last-child{padding-bottom:0}
+.timeline .when{grid-column:3;grid-row:1;display:flex;align-items:center;line-height:1.5;gap:7px;font-size:15px;font-variant-numeric:tabular-nums;padding-top:8px;white-space:nowrap}
+.when span{display:inline-flex;align-items:center;gap:7px}
+.when span:before{content:"";height:1px;width:13px;background:#8f96a7}
+.timeline li:first-child .when span{color:var(--gold)}
+.timeline li:first-child .when span:after{content:"";width:7px;height:7px;margin-left:3px;border-radius:50%;background:#9ee0c2;box-shadow:0 0 9px #9ee0c270}
+.timeline li:target .company{box-shadow:0 0 0 3px #ffdba3,0 0 36px #e9ad5566}
+.company{
+  grid-area:1/1;position:relative;display:grid;place-items:center;isolation:isolate;
+  width:var(--icon);height:var(--icon);border-radius:27%;overflow:hidden;
+  background:linear-gradient(148deg,#fff3,transparent 44%,#fff1 97%),
+    radial-gradient(ellipse at 95% 84%,var(--edge),transparent 78%),var(--glass);
+  border:1px solid #dce8ff38;backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 #fff4,inset 0 -2px 1px #daf1ff20,0 5px 12px #0004
+}
+.company:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(148deg,#ffffff0e 44%,transparent 45%);border-radius:inherit}
+.company img{display:block;min-width:0;object-fit:cover;object-position:left center}
+/* Frame the symbol at the start of each full-resolution wordmark. */
+.company.concept{--edge:#168cc8a6;--glass:#1f3383aa}
+.concept img{width:67%;height:53.6%}
+.company.deloitte{--edge:#688c461f;--glass:#10151bbb}
+.deloitte img{width:45%;height:54%;margin-right:19%}
+.deloitte:after{content:"";position:absolute;width:15%;height:15%;right:18%;bottom:23.5%;background:#86bc25;border-radius:50%}
+.company.ansuzs{--edge:#8072fc44;--glass:#3e326878}
+.ansuzs img{width:72%;height:72%;filter:brightness(1.45)}
+.timeline article{grid-area:1/2;display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline}
+.timeline h3{color:var(--paper);font:600 clamp(23px,2vw,32px)/1.25 'DM Sans',sans-serif;letter-spacing:-.035em}
+.timeline article strong{font-size:clamp(17px,1.35vw,21px);font-weight:500;color:var(--gold);line-height:1.35}
+.timeline p{width:100%;max-width:69ch;font-size:clamp(16px,1.17vw,19px);line-height:1.55;text-wrap:pretty}
+.timeline p b{color:var(--paper);font-weight:600}
+@media(prefers-reduced-motion:no-preference){
+  .timeline .reached .company{animation:ignite .68s ease-out both}
+  .timeline .reached:after{animation:connect .72s ease-out both}
+  @keyframes ignite{from{transform:perspective(320px) rotateX(-42deg) translateY(13px);opacity:.4}60%{box-shadow:0 0 26px #e5c6886e}to{transform:none}}
+  @keyframes connect{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
+@media(max-width:950px){
+  .timeline{--gap:20px;--icon:54px}
+  .timeline article strong{width:100%}
+  .timeline .when{font-size:14px}
+}
+@media(max-width:760px){
+  #experience.career{padding-block:52px}
+  .career-header{margin:0 0 22px;display:block}
+  .career-header p{font-size:14px;margin-top:8px}
+  .timeline{--gap:14px;--icon:46px}
+  .timeline li{grid-template-columns:var(--icon) minmax(0,1fr);row-gap:5px;padding:22px 0}
+  .timeline .when{grid-column:2;grid-row:1;text-align:left;padding:0;font-size:13px}
+  .timeline .company{grid-column:1;grid-row:1/3;border-radius:10px}
+  .timeline article{grid-row:2;gap:5px}
+  .timeline article strong{font-size:16px}
+  .timeline h3{font-size:24px}
+  .timeline p{font-size:15px;margin-top:3px}
+}
